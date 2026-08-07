@@ -40,11 +40,20 @@ venv/
 
 # Remotion specific
 remotion-composer/renders/
+remotion-composer/public/video-background/
 *.mp4
 *.mov
 *.webm
 *.wav
 *.mp3
+
+# Collected source repos (embedded git repos)
+content-library/*/02-collect/*/
+
+# Astro build artifacts
+site/.astro/
+site/dist/
+site/node_modules/
 
 # Temporary files
 *.tmp

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadAllReports } from '../lib/reports';
+
+const reports = loadAllReports();
+---
+<Base title="Ranking — RepoMotion">
+  <h1>Score Ranking</h1>
+  <p class="subtitle">Sorted by weighted score (Popularity 40% / Tellability 35% / Differentiation 25%)</p>
+
+  <table class="ranking-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Project</th>
+        <th>Industry</th>
+        <th>Stars</th>
+        <th>Popularity</th>
+        <th>Tellability</th>
+        <th>Differentiation</th>
+        <th>Weighted</th>
+      </tr>
+    </thead>
+    <tbody>
+      {reports.map((r, i) => (
+        <tr>
+          <td class="rank">{i + 1}</td>
+          <td><a href={`/report/${r.slug}`}>{r.slug}</a></td>
+          <td><span class="badge badge-industry">{r.industry}</span></td>
+          <td>{r.stars.toLocaleString()}</td>
+          <td>{r.score_popularity}</td>
+          <td>{r.score_tellability}</td>
+          <td>{r.score_differentiation}</td>
+          <td class="weighted">{r.score_weighted}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <style>
+    .subtitle { color: var(--text-dim); margin-bottom: 1.5rem; }
+    .ranking-table { width: 100%; border-collapse: collapse; }
+    .ranking-table th, .ranking-table td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      text-align: left;
+    }
+    .ranking-table th { background: var(--surface); font-size: 0.875rem; color: var(--text-dim); }
+    .ranking-table tr:hover { background: var(--surface); }
+    .rank { font-weight: 800; color: var(--accent); text-align: center; }
+    .weighted { font-weight: 800; color: var(--green); }
+  </style>
+</Base>

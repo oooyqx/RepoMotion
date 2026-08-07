@@ -1,0 +1,1453 @@
+{
+  "theme": "flat-motion-graphics",
+  "cuts": [
+    {
+      "id": "shot-1.1",
+      "type": "intro_scene",
+      "source": "",
+      "in_seconds": 0.0,
+      "out_seconds": 3.48,
+      "title": "用 Vibe Coding 让字幕自动对齐语音和画面",
+      "subtitle": "EP04 · 字幕匹配",
+      "background": "video"
+    },
+    {
+      "id": "shot-1.2",
+      "type": "concept_scene",
+      "source": "",
+      "in_seconds": 3.48,
+      "out_seconds": 14.28,
+      "eyebrow": "关键认知",
+      "title": "字幕要跟着音画跳",
+      "items": [
+        {
+          "label": "核心",
+          "title": "拿到每个字的起止时间",
+          "desc": "TTS 合成口播时引擎顺手就给时间戳",
+          "icon": "⏱️"
+        },
+        {
+          "label": "对比",
+          "title": "不用事后听一遍猜",
+          "desc": "WhisperX 转录是事后补的，有误差",
+          "icon": "🔍"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-1.3",
+      "type": "flow_scene",
+      "source": "",
+      "in_seconds": 14.28,
+      "out_seconds": 25.344,
+      "eyebrow": "本期四步",
+      "title": "",
+      "steps": [
+        {
+          "label": "为什么需要时间戳",
+          "desc": "字幕不是贴文字",
+          "icon": "💡"
+        },
+        {
+          "label": "两条路是什么",
+          "desc": "机器念的 vs 人念的",
+          "icon": "🔀"
+        },
+        {
+          "label": "选型",
+          "desc": "我们选了哪条",
+          "icon": "⚖️"
+        },
+        {
+          "label": "落地",
+          "desc": "合成到弹跳字幕",
+          "icon": "🚀"
+        }
+      ],
+      "orientation": "horizontal",
+      "background": "video"
+    },
+    {
+      "id": "shot-2.1",
+      "type": "concept_scene",
+      "source": "",
+      "in_seconds": 25.344,
+      "out_seconds": 43.44,
+      "eyebrow": "字幕的本质",
+      "title": "逐字高亮，不是贴文字",
+      "items": [
+        {
+          "label": "效果",
+          "title": "念到哪个字哪个字亮",
+          "desc": "短视频里那种逐字跳动的字幕",
+          "icon": "✨"
+        },
+        {
+          "label": "前提",
+          "title": "必须知道每个字的起止时间",
+          "desc": "这个时间就是时间戳",
+          "icon": "⏱️"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-2.2",
+      "type": "callout_scene",
+      "source": "",
+      "in_seconds": 43.44,
+      "out_seconds": 50.232,
+      "callout_type": "tip",
+      "title": "时间戳从哪来",
+      "text": "取决于口播怎么产生：机器念的和人念的，拿时间戳的路完全不同",
+      "background": "video"
+    },
+    {
+      "id": "shot-3.1",
+      "type": "comparison_scene",
+      "source": "",
+      "in_seconds": 50.232,
+      "out_seconds": 65.4,
+      "title": "路一：TTS 原生时间戳",
+      "leftLabel": "原理",
+      "leftValue": "引擎生成音频时就知道每个字的起止时间——它是念的人，当然知道",
+      "rightLabel": "类比",
+      "rightValue": "照稿子念的人能直接告诉你第 3 秒念到哪两个字",
+      "background": "video"
+    },
+    {
+      "id": "shot-3.2",
+      "type": "comparison_scene",
+      "source": "",
+      "in_seconds": 65.4,
+      "out_seconds": 81.072,
+      "title": "路二：WhisperX 转录",
+      "leftLabel": "原理",
+      "leftValue": "没人告诉你每个字什么时候念的，只能事后让 AI 听一遍估时间戳",
+      "rightLabel": "类比",
+      "rightValue": "拿到别人的录音想知道每句话在第几秒，只能自己听一遍记时间戳",
+      "background": "video"
+    },
+    {
+      "id": "shot-3.3",
+      "type": "callout_scene",
+      "source": "",
+      "in_seconds": 81.072,
+      "out_seconds": 88.704,
+      "callout_type": "info",
+      "title": "本质区别",
+      "text": "时间戳来源不同",
+      "items": [
+        "路一：念的人顺手告诉你——低成本、零延迟",
+        "路二：事后让 AI 听一遍猜——有误差、能处理任何音频"
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-4.1",
+      "type": "concept_scene",
+      "source": "",
+      "in_seconds": 88.704,
+      "out_seconds": 104.352,
+      "eyebrow": "我们的情况",
+      "title": "口播是 TTS 合成的",
+      "items": [
+        {
+          "label": "EP02/EP03",
+          "title": "一直用 edge-tts / 豆包",
+          "desc": "改口播只需重跑合成脚本",
+          "icon": "🎙️"
+        },
+        {
+          "label": "需求",
+          "title": "字级精度做逐字高亮",
+          "desc": "需要每个字的精确起止时间",
+          "icon": "🎯"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-4.2",
+      "type": "comparison_scene",
+      "source": "",
+      "in_seconds": 104.352,
+      "out_seconds": 126.288,
+      "title": "TTS 原生路 vs WhisperX 转录路",
+      "leftLabel": "TTS 原生路 ✅",
+      "leftValue": "低成本、零延迟、改口播重跑脚本就重新出时间戳",
+      "rightLabel": "WhisperX 转录路",
+      "rightValue": "跑模型听一遍、中文错词要校对、改口播要重新转录",
+      "background": "video"
+    },
+    {
+      "id": "shot-4.3",
+      "type": "callout_scene",
+      "source": "",
+      "in_seconds": 126.288,
+      "out_seconds": 135.096,
+      "callout_type": "tip",
+      "title": "结论",
+      "text": "我们的场景下 TTS 原生路是自然选择",
+      "items": [
+        "WhisperX 留给真人录音或已有音频的场景",
+        "不是不好，是不需要"
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-5.1",
+      "type": "flow_scene",
+      "source": "",
+      "in_seconds": 135.096,
+      "out_seconds": 172.68,
+      "eyebrow": "整体链路",
+      "title": "从合成到弹跳字幕四步走",
+      "steps": [
+        {
+          "label": "给口播文本",
+          "desc": "脚本里每段要念的话",
+          "icon": "📝",
+          "atSec": 0
+        },
+        {
+          "label": "TTS 合成",
+          "desc": "同时拿到子句起止时间",
+          "icon": "🎙️",
+          "atSec": 5
+        },
+        {
+          "label": "写进配置",
+          "desc": "时间戳和文本一起写进配置文件",
+          "icon": "📄",
+          "atSec": 10
+        },
+        {
+          "label": "逐字高亮",
+          "desc": "渲染引擎按时间戳高亮当前字",
+          "icon": "✨",
+          "atSec": 14
+        }
+      ],
+      "orientation": "horizontal",
+      "background": "video"
+    },
+    {
+      "id": "shot-5.2",
+      "type": "concept_scene",
+      "source": "",
+      "in_seconds": 172.68,
+      "out_seconds": 196.128,
+      "eyebrow": "人机分工",
+      "title": "AI 填什么、人验什么",
+      "items": [
+        {
+          "label": "AI 填",
+          "title": "跑脚本、分页、写配置",
+          "desc": "合成音频和时间戳、按默认参数分页、写进配置文件",
+          "icon": "🤖"
+        },
+        {
+          "label": "人验",
+          "title": "预览看节奏对不对",
+          "desc": "字幕是否跟着音画跳、有没有闪太快或停太久",
+          "icon": "👀"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-5.3",
+      "type": "comparison_scene",
+      "source": "",
+      "in_seconds": 196.128,
+      "out_seconds": 206.568,
+      "title": "字幕风格是人的偏好",
+      "leftLabel": "人选",
+      "leftValue": "入场动画：弹入 / 乱码 / RGB 撕裂",
+      "rightLabel": "AI 填",
+      "rightValue": "按你选的风格填进配置",
+      "background": "video"
+    },
+    {
+      "id": "shot-5.4",
+      "type": "callout_scene",
+      "source": "",
+      "in_seconds": 206.568,
+      "out_seconds": 210.408,
+      "callout_type": "tip",
+      "title": "人的唯一判断",
+      "text": "看着画面觉得舒不舒服——节奏不对就告诉 AI 调参数，AI 改完重跑",
+      "background": "video"
+    },
+    {
+      "id": "shot-6.1",
+      "type": "bullet_scene",
+      "source": "",
+      "in_seconds": 210.408,
+      "out_seconds": 230.592,
+      "eyebrow": "什么时候得用 WhisperX",
+      "title": "三种情况",
+      "items": [
+        "真人录音：口播是人念的，没有 TTS 引擎给时间戳",
+        "已有音频：拿到成品音频需要配字幕",
+        "TTS 引擎不返回时间戳：有些引擎只给音频不给时间"
+      ],
+      "ordered": true,
+      "background": "video"
+    },
+    {
+      "id": "shot-6.2",
+      "type": "comparison_scene",
+      "source": "",
+      "in_seconds": 230.592,
+      "out_seconds": 240.048,
+      "title": "混用不冲突",
+      "leftLabel": "TTS 口播",
+      "leftValue": "走原生路，顺手拿时间戳",
+      "rightLabel": "真人嘉宾片段",
+      "rightValue": "走转录路，事后让 AI 听",
+      "background": "video"
+    },
+    {
+      "id": "shot-7.1",
+      "type": "flow_scene",
+      "source": "",
+      "in_seconds": 240.048,
+      "out_seconds": 257.496,
+      "eyebrow": "两条路总结",
+      "title": "",
+      "steps": [
+        {
+          "label": "TTS 合成口播",
+          "desc": "时间戳顺手拿",
+          "icon": "🎙️"
+        },
+        {
+          "label": "真人录音",
+          "desc": "事后让 AI 听",
+          "icon": "👂"
+        },
+        {
+          "label": "先确认来源",
+          "desc": "再选路、最后接风格",
+          "icon": "⚖️"
+        }
+      ],
+      "orientation": "horizontal",
+      "background": "video"
+    },
+    {
+      "id": "shot-7.2",
+      "type": "outro_scene",
+      "source": "",
+      "in_seconds": 257.496,
+      "out_seconds": 263.52,
+      "headline": "不吹AI，真落地，真开源",
+      "cta": "关注 · 一起用 AI 构建能落地、可复现的工作流",
+      "background": "video"
+    }
+  ],
+  "overlays": [],
+  "captions": [
+    {
+      "startMs": 175,
+      "endMs": 3265,
+      "words": [
+        {
+          "word": "怎么让字幕自动对齐视频渲染内容和语音？",
+          "startMs": 175,
+          "endMs": 3265
+        }
+      ]
+    },
+    {
+      "startMs": 3655,
+      "endMs": 7375,
+      "words": [
+        {
+          "word": "字幕要跟着音画跳，",
+          "startMs": 3655,
+          "endMs": 5072
+        },
+        {
+          "word": "核心是拿到每个字的起止时间",
+          "startMs": 5072,
+          "endMs": 7375
+        }
+      ]
+    },
+    {
+      "startMs": 7585,
+      "endMs": 12497,
+      "words": [
+        {
+          "word": "我们用 TTS 合成口播，",
+          "startMs": 7585,
+          "endMs": 9222
+        },
+        {
+          "word": "引擎在念稿子时顺手就把时间戳给了",
+          "startMs": 9222,
+          "endMs": 12497
+        }
+      ]
+    },
+    {
+      "startMs": 12497,
+      "endMs": 14135,
+      "words": [
+        {
+          "word": "不用事后听一遍猜",
+          "startMs": 12497,
+          "endMs": 14135
+        }
+      ]
+    },
+    {
+      "startMs": 14435,
+      "endMs": 18515,
+      "words": [
+        {
+          "word": "这一期分四步讲清楚：",
+          "startMs": 14435,
+          "endMs": 16104
+        },
+        {
+          "word": "先搞懂字幕为什么需要时间戳",
+          "startMs": 16104,
+          "endMs": 18515
+        }
+      ]
+    },
+    {
+      "startMs": 18515,
+      "endMs": 22038,
+      "words": [
+        {
+          "word": "再看两条路是什么，",
+          "startMs": 18515,
+          "endMs": 19998
+        },
+        {
+          "word": "然后结合自己的情况选型",
+          "startMs": 19998,
+          "endMs": 22038
+        }
+      ]
+    },
+    {
+      "startMs": 22038,
+      "endMs": 25005,
+      "words": [
+        {
+          "word": "最后讲怎么从合成一路接到弹跳字幕",
+          "startMs": 22038,
+          "endMs": 25005
+        }
+      ]
+    },
+    {
+      "startMs": 25499,
+      "endMs": 30679,
+      "words": [
+        {
+          "word": "字幕不是把文字贴上去，",
+          "startMs": 25499,
+          "endMs": 27418
+        },
+        {
+          "word": "而是当前念到哪个字，",
+          "startMs": 27418,
+          "endMs": 29144
+        },
+        {
+          "word": "屏幕就高亮哪个字",
+          "startMs": 29144,
+          "endMs": 30679
+        }
+      ]
+    },
+    {
+      "startMs": 30870,
+      "endMs": 35968,
+      "words": [
+        {
+          "word": "你看短视频里那种逐字跳动的字幕，",
+          "startMs": 30870,
+          "endMs": 34346
+        },
+        {
+          "word": "念到\"选\"字\"选\"就亮",
+          "startMs": 34346,
+          "endMs": 35968
+        }
+      ]
+    },
+    {
+      "startMs": 35968,
+      "endMs": 37590,
+      "words": [
+        {
+          "word": "念到\"型\"字\"型\"才亮",
+          "startMs": 35968,
+          "endMs": 37590
+        }
+      ]
+    },
+    {
+      "startMs": 37923,
+      "endMs": 41585,
+      "words": [
+        {
+          "word": "要做到这点，",
+          "startMs": 37923,
+          "endMs": 38839
+        },
+        {
+          "word": "必须知道每个字的开始和结束时间",
+          "startMs": 38839,
+          "endMs": 41585
+        }
+      ]
+    },
+    {
+      "startMs": 41585,
+      "endMs": 44765,
+      "words": [
+        {
+          "word": "这个时间就是时间戳。",
+          "startMs": 41585,
+          "endMs": 43233
+        },
+        {
+          "word": "时间戳从哪来？",
+          "startMs": 43605,
+          "endMs": 44765
+        }
+      ]
+    },
+    {
+      "startMs": 44972,
+      "endMs": 46802,
+      "words": [
+        {
+          "word": "取决于口播是怎么产生的",
+          "startMs": 44972,
+          "endMs": 46802
+        }
+      ]
+    },
+    {
+      "startMs": 47198,
+      "endMs": 51357,
+      "words": [
+        {
+          "word": "机器念的和人念的，",
+          "startMs": 47198,
+          "endMs": 48491
+        },
+        {
+          "word": "拿时间戳的路完全不同。",
+          "startMs": 48491,
+          "endMs": 50108
+        },
+        {
+          "word": "两条路是什么？",
+          "startMs": 50377,
+          "endMs": 51357
+        }
+      ]
+    },
+    {
+      "startMs": 51549,
+      "endMs": 53939,
+      "words": [
+        {
+          "word": "路一，TTS 原生时间戳",
+          "startMs": 51549,
+          "endMs": 53939
+        }
+      ]
+    },
+    {
+      "startMs": 54304,
+      "endMs": 58832,
+      "words": [
+        {
+          "word": "你用 TTS 让机器念稿子，",
+          "startMs": 54304,
+          "endMs": 55813
+        },
+        {
+          "word": "引擎在生成音频的同时就知道每个字的起",
+          "startMs": 55813,
+          "endMs": 58832
+        }
+      ]
+    },
+    {
+      "startMs": 58832,
+      "endMs": 60844,
+      "words": [
+        {
+          "word": "止时间——它是念的人，当然知道",
+          "startMs": 58832,
+          "endMs": 60844
+        }
+      ]
+    },
+    {
+      "startMs": 61115,
+      "endMs": 65125,
+      "words": [
+        {
+          "word": "这条路低成本、",
+          "startMs": 61115,
+          "endMs": 62381
+        },
+        {
+          "word": "零延迟，合成音频时顺手就拿了",
+          "startMs": 62381,
+          "endMs": 65125
+        }
+      ]
+    },
+    {
+      "startMs": 65535,
+      "endMs": 67445,
+      "words": [
+        {
+          "word": "路二，WhisperX 转录",
+          "startMs": 65535,
+          "endMs": 67445
+        }
+      ]
+    },
+    {
+      "startMs": 67720,
+      "endMs": 71643,
+      "words": [
+        {
+          "word": "如果口播是真人录的，",
+          "startMs": 67720,
+          "endMs": 69325
+        },
+        {
+          "word": "只能把音频丢给语音识别模型",
+          "startMs": 69325,
+          "endMs": 71643
+        }
+      ]
+    },
+    {
+      "startMs": 71643,
+      "endMs": 74140,
+      "words": [
+        {
+          "word": "让它听一遍估每个字的起止时间",
+          "startMs": 71643,
+          "endMs": 74140
+        }
+      ]
+    },
+    {
+      "startMs": 74351,
+      "endMs": 77061,
+      "words": [
+        {
+          "word": "剪映的自动字幕功能用的就是这类技术",
+          "startMs": 74351,
+          "endMs": 77061
+        }
+      ]
+    },
+    {
+      "startMs": 77366,
+      "endMs": 80846,
+      "words": [
+        {
+          "word": "这条路事后补的，",
+          "startMs": 77366,
+          "endMs": 78719
+        },
+        {
+          "word": "有误差，但能处理任何音频",
+          "startMs": 78719,
+          "endMs": 80846
+        }
+      ]
+    },
+    {
+      "startMs": 81237,
+      "endMs": 84377,
+      "words": [
+        {
+          "word": "两条路的本质区别：",
+          "startMs": 81237,
+          "endMs": 82912
+        },
+        {
+          "word": "时间戳来源不同",
+          "startMs": 82912,
+          "endMs": 84377
+        }
+      ]
+    },
+    {
+      "startMs": 84797,
+      "endMs": 88507,
+      "words": [
+        {
+          "word": "一个是念的人顺手告诉你，",
+          "startMs": 84797,
+          "endMs": 86652
+        },
+        {
+          "word": "一个是事后让 AI 听一遍猜",
+          "startMs": 86652,
+          "endMs": 88507
+        }
+      ]
+    },
+    {
+      "startMs": 88849,
+      "endMs": 91548,
+      "words": [
+        {
+          "word": "两条路知道了，怎么选？",
+          "startMs": 88849,
+          "endMs": 90319
+        },
+        {
+          "word": "看你的情况",
+          "startMs": 90638,
+          "endMs": 91548
+        }
+      ]
+    },
+    {
+      "startMs": 91817,
+      "endMs": 96830,
+      "words": [
+        {
+          "word": "我们当前这个视频的口播就是",
+          "startMs": 91817,
+          "endMs": 94692
+        },
+        {
+          "word": "TTS 合成的，",
+          "startMs": 94692,
+          "endMs": 95577
+        },
+        {
+          "word": "EP02、EP03 一直用",
+          "startMs": 95577,
+          "endMs": 96830
+        }
+      ]
+    },
+    {
+      "startMs": 96830,
+      "endMs": 99337,
+      "words": [
+        {
+          "word": "edge-tts",
+          "startMs": 96830,
+          "endMs": 97346
+        },
+        {
+          "word": "和豆包生成口播音频",
+          "startMs": 97346,
+          "endMs": 99337
+        }
+      ]
+    },
+    {
+      "startMs": 99645,
+      "endMs": 104055,
+      "words": [
+        {
+          "word": "改口播只需重跑合成脚本，",
+          "startMs": 99645,
+          "endMs": 101850
+        },
+        {
+          "word": "需要字级精度做逐字高亮",
+          "startMs": 101850,
+          "endMs": 104055
+        }
+      ]
+    },
+    {
+      "startMs": 104517,
+      "endMs": 110017,
+      "words": [
+        {
+          "word": "TTS 原生路在这几条上完胜：",
+          "startMs": 104517,
+          "endMs": 106844
+        },
+        {
+          "word": "低成本，合成音频时顺手就拿时间戳",
+          "startMs": 106844,
+          "endMs": 110017
+        }
+      ]
+    },
+    {
+      "startMs": 110313,
+      "endMs": 112503,
+      "words": [
+        {
+          "word": "零延迟，不用等模型跑完",
+          "startMs": 110313,
+          "endMs": 112503
+        }
+      ]
+    },
+    {
+      "startMs": 112924,
+      "endMs": 116394,
+      "words": [
+        {
+          "word": "改口播重跑脚本就重新出时间戳，全自动",
+          "startMs": 112924,
+          "endMs": 116394
+        }
+      ]
+    },
+    {
+      "startMs": 116585,
+      "endMs": 119858,
+      "words": [
+        {
+          "word": "WhisperX 转录路的代价：",
+          "startMs": 116585,
+          "endMs": 118396
+        },
+        {
+          "word": "要跑模型听一遍",
+          "startMs": 118396,
+          "endMs": 119858
+        }
+      ]
+    },
+    {
+      "startMs": 119858,
+      "endMs": 123410,
+      "words": [
+        {
+          "word": "中文有错词要人校对、",
+          "startMs": 119858,
+          "endMs": 121739
+        },
+        {
+          "word": "改口播要重新转录",
+          "startMs": 121739,
+          "endMs": 123410
+        }
+      ]
+    },
+    {
+      "startMs": 123735,
+      "endMs": 126105,
+      "words": [
+        {
+          "word": "能用，但多了一层不必要的工作",
+          "startMs": 123735,
+          "endMs": 126105
+        }
+      ]
+    },
+    {
+      "startMs": 126413,
+      "endMs": 129653,
+      "words": [
+        {
+          "word": "我们的场景下 TTS 原生路是自然选择",
+          "startMs": 126413,
+          "endMs": 129653
+        }
+      ]
+    },
+    {
+      "startMs": 130756,
+      "endMs": 133513,
+      "words": [
+        {
+          "word": "WhisperX",
+          "startMs": 130756,
+          "endMs": 131197
+        },
+        {
+          "word": "留给真人录音或已有音频的场景",
+          "startMs": 131197,
+          "endMs": 133513
+        }
+      ]
+    },
+    {
+      "startMs": 133513,
+      "endMs": 134836,
+      "words": [
+        {
+          "word": "不是不好，是不需要",
+          "startMs": 133513,
+          "endMs": 134836
+        }
+      ]
+    },
+    {
+      "startMs": 135231,
+      "endMs": 141001,
+      "words": [
+        {
+          "word": "选了路只是定了方向，",
+          "startMs": 135231,
+          "endMs": 137022
+        },
+        {
+          "word": "具体怎么从",
+          "startMs": 137022,
+          "endMs": 138017
+        },
+        {
+          "word": "TTS 合成一路接到屏幕上弹跳的字幕？",
+          "startMs": 138017,
+          "endMs": 141001
+        }
+      ]
+    },
+    {
+      "startMs": 141260,
+      "endMs": 142620,
+      "words": [
+        {
+          "word": "整体链路四步走",
+          "startMs": 141260,
+          "endMs": 142620
+        }
+      ]
+    },
+    {
+      "startMs": 142828,
+      "endMs": 147088,
+      "words": [
+        {
+          "word": "第一步，你给 AI 口播文本，",
+          "startMs": 142828,
+          "endMs": 144857
+        },
+        {
+          "word": "就是脚本里每段要念的话",
+          "startMs": 144857,
+          "endMs": 147088
+        }
+      ]
+    },
+    {
+      "startMs": 147418,
+      "endMs": 152412,
+      "words": [
+        {
+          "word": "第二步，AI 用 TTS 合成音频，",
+          "startMs": 147418,
+          "endMs": 149589
+        },
+        {
+          "word": "同时拿到每个子句的起止时间",
+          "startMs": 149589,
+          "endMs": 152412
+        }
+      ]
+    },
+    {
+      "startMs": 152412,
+      "endMs": 157188,
+      "words": [
+        {
+          "word": "引擎念稿子时顺手返回时间戳，",
+          "startMs": 152412,
+          "endMs": 155234
+        },
+        {
+          "word": "AI 不用额外做任何事",
+          "startMs": 155234,
+          "endMs": 157188
+        }
+      ]
+    },
+    {
+      "startMs": 157404,
+      "endMs": 161357,
+      "words": [
+        {
+          "word": "第三步，AI 把时间戳和文本一起写进配置文件",
+          "startMs": 157404,
+          "endMs": 161357
+        }
+      ]
+    },
+    {
+      "startMs": 161357,
+      "endMs": 163854,
+      "words": [
+        {
+          "word": "每段的字幕数据带起止时间",
+          "startMs": 161357,
+          "endMs": 163854
+        }
+      ]
+    },
+    {
+      "startMs": 164195,
+      "endMs": 168760,
+      "words": [
+        {
+          "word": "第四步，渲染引擎读配置，",
+          "startMs": 164195,
+          "endMs": 166404
+        },
+        {
+          "word": "按时间戳逐字高亮，",
+          "startMs": 166404,
+          "endMs": 168171
+        },
+        {
+          "word": "Remotion",
+          "startMs": 168171,
+          "endMs": 168760
+        }
+      ]
+    },
+    {
+      "startMs": 168760,
+      "endMs": 172515,
+      "words": [
+        {
+          "word": "按当前帧的时间判断念到哪个字，高亮它",
+          "startMs": 168760,
+          "endMs": 172515
+        }
+      ]
+    },
+    {
+      "startMs": 173065,
+      "endMs": 173635,
+      "words": [
+        {
+          "word": "AI 填什么？",
+          "startMs": 173065,
+          "endMs": 173635
+        }
+      ]
+    },
+    {
+      "startMs": 174023,
+      "endMs": 178444,
+      "words": [
+        {
+          "word": "跑合成脚本生成音频和时间戳、",
+          "startMs": 174023,
+          "endMs": 176636
+        },
+        {
+          "word": "按内置默认参数分页",
+          "startMs": 176636,
+          "endMs": 178444
+        }
+      ]
+    },
+    {
+      "startMs": 178444,
+      "endMs": 180253,
+      "words": [
+        {
+          "word": "把分页结果写进配置",
+          "startMs": 178444,
+          "endMs": 180253
+        }
+      ]
+    },
+    {
+      "startMs": 180701,
+      "endMs": 185921,
+      "words": [
+        {
+          "word": "你不用手动算时间，",
+          "startMs": 180701,
+          "endMs": 182192
+        },
+        {
+          "word": "也不用手动切分页，",
+          "startMs": 182192,
+          "endMs": 183684
+        },
+        {
+          "word": "AI 带着合理默认值一次跑完",
+          "startMs": 183684,
+          "endMs": 185921
+        }
+      ]
+    },
+    {
+      "startMs": 186261,
+      "endMs": 187321,
+      "words": [
+        {
+          "word": "人怎么验收？",
+          "startMs": 186261,
+          "endMs": 187321
+        }
+      ]
+    },
+    {
+      "startMs": 187651,
+      "endMs": 191881,
+      "words": [
+        {
+          "word": "预览看字幕是否跟着音画跳、",
+          "startMs": 187651,
+          "endMs": 189681
+        },
+        {
+          "word": "有没有闪太快或停太久的页面",
+          "startMs": 189681,
+          "endMs": 191881
+        }
+      ]
+    },
+    {
+      "startMs": 192236,
+      "endMs": 195906,
+      "words": [
+        {
+          "word": "觉得节奏不对就告诉 AI 调参数，",
+          "startMs": 192236,
+          "endMs": 194887
+        },
+        {
+          "word": "AI 改完重跑",
+          "startMs": 194887,
+          "endMs": 195906
+        }
+      ]
+    },
+    {
+      "startMs": 196293,
+      "endMs": 201826,
+      "words": [
+        {
+          "word": "字幕风格是人的偏好选择：",
+          "startMs": 196293,
+          "endMs": 198727
+        },
+        {
+          "word": "入场动画选弹入、",
+          "startMs": 198727,
+          "endMs": 200276
+        },
+        {
+          "word": "乱码还是 RGB 撕裂",
+          "startMs": 200276,
+          "endMs": 201826
+        }
+      ]
+    },
+    {
+      "startMs": 201826,
+      "endMs": 206473,
+      "words": [
+        {
+          "word": "字号多大、高亮什么颜色，",
+          "startMs": 201826,
+          "endMs": 204039
+        },
+        {
+          "word": "你选，AI 按你选的填进配置",
+          "startMs": 204039,
+          "endMs": 206473
+        }
+      ]
+    },
+    {
+      "startMs": 206733,
+      "endMs": 210113,
+      "words": [
+        {
+          "word": "这是人唯一需要做的判断：",
+          "startMs": 206733,
+          "endMs": 208503
+        },
+        {
+          "word": "看着画面觉得舒不舒服",
+          "startMs": 208503,
+          "endMs": 210113
+        }
+      ]
+    },
+    {
+      "startMs": 210553,
+      "endMs": 213543,
+      "words": [
+        {
+          "word": "TTS 原生路不是万能的，",
+          "startMs": 210553,
+          "endMs": 212235
+        },
+        {
+          "word": "什么时候得换路？",
+          "startMs": 212235,
+          "endMs": 213543
+        }
+      ]
+    },
+    {
+      "startMs": 213817,
+      "endMs": 216057,
+      "words": [
+        {
+          "word": "三种情况得用 WhisperX 转录路",
+          "startMs": 213817,
+          "endMs": 216057
+        }
+      ]
+    },
+    {
+      "startMs": 216359,
+      "endMs": 220139,
+      "words": [
+        {
+          "word": "真人录音，口播是人念的，",
+          "startMs": 216359,
+          "endMs": 218249
+        },
+        {
+          "word": "没有 TTS 引擎给你时间戳",
+          "startMs": 218249,
+          "endMs": 220139
+        }
+      ]
+    },
+    {
+      "startMs": 220540,
+      "endMs": 223670,
+      "words": [
+        {
+          "word": "已有音频，拿到一段成品音频需要配字幕",
+          "startMs": 220540,
+          "endMs": 223670
+        }
+      ]
+    },
+    {
+      "startMs": 223952,
+      "endMs": 228290,
+      "words": [
+        {
+          "word": "TTS 引擎不返回时间戳，",
+          "startMs": 223952,
+          "endMs": 225727
+        },
+        {
+          "word": "不是所有引擎都顺手给时间戳",
+          "startMs": 225727,
+          "endMs": 228290
+        }
+      ]
+    },
+    {
+      "startMs": 228290,
+      "endMs": 230262,
+      "words": [
+        {
+          "word": "有些只给音频不给时间",
+          "startMs": 228290,
+          "endMs": 230262
+        }
+      ]
+    },
+    {
+      "startMs": 230747,
+      "endMs": 236140,
+      "words": [
+        {
+          "word": "还有一种混用情况：",
+          "startMs": 230747,
+          "endMs": 232473
+        },
+        {
+          "word": "TTS 口播走原生路，",
+          "startMs": 232473,
+          "endMs": 233983
+        },
+        {
+          "word": "真人嘉宾片段走转录路",
+          "startMs": 233983,
+          "endMs": 236140
+        }
+      ]
+    },
+    {
+      "startMs": 236140,
+      "endMs": 239807,
+      "words": [
+        {
+          "word": "两条路不冲突，",
+          "startMs": 236140,
+          "endMs": 237434
+        },
+        {
+          "word": "按片段来源分别处理就行",
+          "startMs": 237434,
+          "endMs": 239807
+        }
+      ]
+    },
+    {
+      "startMs": 240193,
+      "endMs": 244733,
+      "words": [
+        {
+          "word": "两条路一句话总结：",
+          "startMs": 240193,
+          "endMs": 241923
+        },
+        {
+          "word": "口播是 TTS 合成的，",
+          "startMs": 241923,
+          "endMs": 243436
+        },
+        {
+          "word": "时间戳顺手拿",
+          "startMs": 243436,
+          "endMs": 244733
+        }
+      ]
+    },
+    {
+      "startMs": 245199,
+      "endMs": 247449,
+      "words": [
+        {
+          "word": "口播是人念的，",
+          "startMs": 245199,
+          "endMs": 246426
+        },
+        {
+          "word": "事后让 AI 听",
+          "startMs": 246426,
+          "endMs": 247449
+        }
+      ]
+    },
+    {
+      "startMs": 247818,
+      "endMs": 252375,
+      "words": [
+        {
+          "word": "行动指令：先确认口播来源，再选路；",
+          "startMs": 247818,
+          "endMs": 250668
+        },
+        {
+          "word": "字幕风格最后接",
+          "startMs": 251035,
+          "endMs": 252375
+        }
+      ]
+    },
+    {
+      "startMs": 252782,
+      "endMs": 257312,
+      "words": [
+        {
+          "word": "口播来源决定了你走哪条路，",
+          "startMs": 252782,
+          "endMs": 254956
+        },
+        {
+          "word": "别反过来先选路再凑口播来源",
+          "startMs": 254956,
+          "endMs": 257312
+        }
+      ]
+    },
+    {
+      "startMs": 257701,
+      "endMs": 261927,
+      "words": [
+        {
+          "word": "下期语音与混音：",
+          "startMs": 257701,
+          "endMs": 259512
+        },
+        {
+          "word": "TTS 多引擎选型、",
+          "startMs": 259512,
+          "endMs": 261065
+        },
+        {
+          "word": "BGM ducking",
+          "startMs": 261065,
+          "endMs": 261927
+        }
+      ]
+    },
+    {
+      "startMs": 261927,
+      "endMs": 263221,
+      "words": [
+        {
+          "word": "响度标准化",
+          "startMs": 261927,
+          "endMs": 263221
+        }
+      ]
+    }
+  ],
+  "avatar": {
+    "enabled": true,
+    "layer": "background",
+    "clip": "avatars/Sitting.fbx",
+    "clipSpeed": 0.6,
+    "bgModelX": 2.1,
+    "bgModelY": -1.35,
+    "bgCameraZ": 5.9,
+    "bgModelYawDeg": 50,
+    "bgScale": 1.43,
+    "bgOffsetYpx": 50
+  },
+  "unityBackground": {
+    "enabled": true,
+    "image": "UnityBG.mp4",
+    "screenQuad": {
+      "tl": [
+        13,
+        142
+      ],
+      "tr": [
+        1194,
+        275
+      ],
+      "br": [
+        1194,
+        791
+      ],
+      "bl": [
+        13,
+        919
+      ]
+    },
+    "screenOpacity": 0.4,
+    "screenTint": "#0b2a52"
+  },
+  "audio": {
+    "narration": {
+      "src": "audio/ep04-narration.mp3",
+      "volume": 1
+    }
+  }
+}

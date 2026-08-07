@@ -1,0 +1,163 @@
+---
+const { title = 'RepoMotion — Deep Code, Bold Judgment' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RepoMotion — Deep-dive analysis of GitHub open-source projects" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mogra&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="/" class="nav-brand">RepoMotion</a>
+      <span class="nav-slogan">Deep Code, Bold Judgment</span>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/ranking">Ranking</a>
+        <a href="/industries">Industries</a>
+      </div>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer class="footer">
+      <p>RepoMotion · <a href="https://github.com/ooooyx/RepoMotion">github.com/ooooyx/RepoMotion</a></p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #0a0f1a;
+        --surface: #111827;
+        --border: #1f2937;
+        --text: #e5e7eb;
+        --text-dim: #9ca3af;
+        --accent: #a78bfa;
+        --accent-2: #7c3aed;
+        --green: #10b981;
+        --amber: #f59e0b;
+        --red: #ef4444;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 2rem;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-brand {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        text-decoration: none;
+        letter-spacing: -0.04em;
+        font-family: 'Mogra', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        text-shadow:
+          1px 1px 0 #A78BFA,
+          2px 2px 0 #8B5CF6,
+          3px 3px 0 #7C3AED,
+          4px 4px 0 #6D28D9,
+          5px 5px 0 #5B21B6,
+          6px 6px 12px rgba(0,0,0,0.8);
+      }
+      .nav-slogan {
+        color: var(--text-dim);
+        font-size: 0.875rem;
+        border-left: 2px solid var(--border);
+        padding-left: 1rem;
+      }
+      .nav-links {
+        margin-left: auto;
+        display: flex;
+        gap: 1.5rem;
+      }
+      .nav-links a {
+        color: var(--text-dim);
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover { color: var(--accent); }
+      main {
+        flex: 1;
+        max-width: 960px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      .footer {
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-dim);
+        font-size: 0.8rem;
+        border-top: 1px solid var(--border);
+      }
+      .footer a { color: var(--accent); text-decoration: none; }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: border-color 0.2s;
+      }
+      .card:hover { border-color: var(--accent); }
+
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .badge-industry { background: rgba(167,139,250,0.15); color: var(--accent); }
+      .badge-score { background: rgba(16,185,129,0.15); color: var(--green); }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        font-family: 'Mogra', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: #f5eeff;
+        text-shadow: 0 0 10px rgba(167,139,250,0.8), 0 0 20px rgba(167,139,250,0.5);
+        letter-spacing: 0.03em;
+      }
+      h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+      a { color: var(--accent); }
+
+      .prose { max-width: none; }
+      .prose h1 { font-size: 1.75rem; margin-top: 2rem; margin-bottom: 1rem; }
+      .prose h2 { font-size: 1.3rem; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+      .prose h3 { font-size: 1.1rem; margin-top: 1rem; margin-bottom: 0.5rem; }
+      .prose p { margin-bottom: 1rem; color: var(--text); }
+      .prose ul, .prose ol { margin-bottom: 1rem; padding-left: 1.5rem; }
+      .prose li { margin-bottom: 0.5rem; }
+      .prose table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+      .prose th, .prose td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+      .prose th { background: var(--surface); }
+      .prose code { background: var(--surface); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.875em; }
+      .prose blockquote { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--text-dim); margin-bottom: 1rem; }
+    </style>
+  </body>
+</html>

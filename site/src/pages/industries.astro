@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadAllReports, getIndustries } from '../lib/reports';
+
+const reports = loadAllReports();
+const industries = getIndustries(reports);
+
+const byIndustry = industries.map((ind) => ({
+  industry: ind,
+  reports: reports.filter((r) => r.industry === ind),
+}));
+---
+<Base title="Industries — RepoMotion">
+  <h1>Industries</h1>
+  <p class="subtitle">All industries covered — industry is a classification axis, not a constraint</p>
+
+  {byIndustry.map(({ industry, reports: items }) => (
+    <section class="industry-section">
+      <h2>{industry} <span class="count">({items.length})</span></h2>
+      <div class="grid">
+        {items.map((r) => (
+          <a href={`/report/${r.slug}`} class="card report-card">
+            <div class="card-header">
+              <span class="badge badge-score">⭐ {r.score_weighted}</span>
+              <span class="stars">{r.stars.toLocaleString()} Star</span>
+            </div>
+            <h3>{r.slug}</h3>
+            <p class="card-verdict">{r.verdict}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <style>
+    .subtitle { color: var(--text-dim); margin-bottom: 1.5rem; }
+    .industry-section { margin-bottom: 2rem; }
+    .count { color: var(--text-dim); font-size: 0.875rem; font-weight: 400; }
+    .report-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 0.75rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; }
+    .stars { font-size: 0.75rem; color: var(--text-dim); }
+    .card-verdict { color: var(--text-dim); font-size: 0.875rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</Base>

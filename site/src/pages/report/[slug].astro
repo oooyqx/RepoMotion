@@ -1,0 +1,201 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadAllReports } from '../../lib/reports';
+import { marked } from 'marked';
+
+export function getStaticPaths() {
+  const reports = loadAllReports();
+  return reports.map((r) => ({
+    params: { slug: r.slug },
+    props: { report: r },
+  }));
+}
+
+const { report } = Astro.props;
+const githubUrl = `https://github.com/${report.repo}`;
+---
+<Base title={`${report.repoName} — RepoMotion`}>
+  <article>
+    <div class="report-header">
+      <div class="badges">
+        <span class="badge badge-industry">{report.industry}</span>
+        <span class="badge badge-score">⭐ {report.score_weighted}</span>
+        <span class="badge badge-license">{report.license}</span>
+        <a href={githubUrl} class="badge badge-github" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <h1>{report.repoName}</h1>
+      <p class="repo-full">{report.repo}</p>
+      <p class="verdict">{report.verdict}</p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Stars</span>
+        <span class="meta-value">{report.stars.toLocaleString()}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Popularity</span>
+        <span class="meta-value">{report.score_popularity}<span class="meta-max">/10</span></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tellability</span>
+        <span class="meta-value">{report.score_tellability}<span class="meta-max">/10</span></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Differentiation</span>
+        <span class="meta-value">{report.score_differentiation}<span class="meta-max">/10</span></span>
+      </div>
+    </div>
+
+    <div class="tags-row">
+      {report.tech_stack.length > 0 && (
+        <div class="tag-group">
+          <span class="tag-label">Tech Stack</span>
+          {report.tech_stack.map((t) => <span class="tech-tag">{t}</span>)}
+        </div>
+      )}
+      {report.competitors.length > 0 && (
+        <div class="tag-group">
+          <span class="tag-label">Competitors</span>
+          {report.competitors.map((c) => (
+            <a href={`https://github.com/${c}`} class="tech-tag tag-comp" target="_blank" rel="noopener">{c}</a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    {report.key_findings.length > 0 && (
+      <section class="findings">
+        <h2>Key Findings</h2>
+        <div class="findings-list">
+          {report.key_findings.map((f, i) => (
+            <div class="finding-item">
+              <span class="finding-num">{i + 1}</span>
+              <span class="finding-text">{f}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="toc">
+      <h2>Table of Contents</h2>
+      <ul>
+        {report.sections.map((s) => (
+          <li><a href={`#${s.id}`}>{s.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {report.sections.map((section) => (
+      <section class="report-section" id={section.id}>
+        <h2>{section.title}</h2>
+        <div class="section-body prose" set:html={marked.parse(section.body)} />
+      </section>
+    ))}
+  </article>
+
+  <style>
+    .report-header { margin-bottom: 1.5rem; }
+    .badges { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .badge-github { background: rgba(167,139,250,0.15); color: var(--accent); text-decoration: none; }
+    .repo-full { color: var(--text-dim); font-size: 0.9rem; font-family: monospace; }
+    .verdict {
+      color: var(--text);
+      font-size: 1.1rem;
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .meta-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .meta-label { font-size: 0.7rem; color: var(--text-dim); display: block; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-value { font-size: 1.3rem; font-weight: 800; }
+    .meta-max { font-size: 0.8rem; color: var(--text-dim); font-weight: 400; }
+    .tags-row { display: flex; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .tag-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .tag-label { font-size: 0.75rem; color: var(--text-dim); }
+    .tech-tag {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
+    }
+    .tag-comp { border-color: rgba(59,130,246,0.4); color: #60a5fa; text-decoration: none; }
+    .tag-comp:hover { background: rgba(59,130,246,0.15); }
+    .findings { margin-bottom: 2rem; }
+    .findings-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .finding-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+    .finding-num {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .finding-text { color: var(--text); font-size: 0.9rem; }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .toc h2 { font-size: 1rem; margin-bottom: 0.75rem; color: var(--text-dim); }
+    .toc ul { list-style: none; padding: 0; }
+    .toc li { margin-bottom: 0.4rem; }
+    .toc a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+    .toc a:hover { text-decoration: underline; }
+    .report-section { margin-bottom: 2.5rem; scroll-margin-top: 80px; }
+    .report-section h2 {
+      font-size: 1.4rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    .section-body :global(h3) { font-size: 1.1rem; margin-top: 1.25rem; margin-bottom: 0.5rem; color: var(--accent); }
+    .section-body :global(p) { margin-bottom: 0.75rem; }
+    .section-body :global(table) { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; }
+    .section-body :global(th), .section-body :global(td) { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+    .section-body :global(th) { background: var(--surface); }
+    .section-body :global(blockquote) { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--text-dim); margin: 1rem 0; }
+    .section-body :global(code) { background: var(--surface); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.85em; }
+    .section-body :global(pre) { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .section-body :global(pre code) { background: none; padding: 0; }
+    .section-body :global(ul), .section-body :global(ol) { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .section-body :global(li) { margin-bottom: 0.3rem; }
+    .section-body :global(strong) { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</Base>

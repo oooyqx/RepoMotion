@@ -33,7 +33,11 @@ export const coverSchema = z.object({
 		}),
 	),
 	slogan: z.string().optional(),
+	sloganItems: z.array(z.string()).optional(),
 	episodeLabel: z.string().optional(),
+	brandName: z.string().optional(),
+	brandLogo: z.string().optional(),
+	repoUrl: z.string().optional(),
 	unityBackground: z.object({
 		enabled: z.boolean().optional(),
 		image: z.string().optional(),
@@ -68,13 +72,18 @@ export type CoverProps = z.infer<typeof coverSchema>;
 // ── Component ───────────────────────────────────────────────────────────
 // CoverScene: multi-platform cover with video carousel + holographic wash + VRM avatar.
 
-const SLOGAN_ITEMS = ['不吹AI', '真落地', '真开源'];
-const GIT_URL = 'github.com/ooooyx/LFVideo';
+const DEFAULT_SLOGAN_ITEMS = ['深读代码', '敢下判断'];
+const DEFAULT_REPO_URL = 'github.com/ooooyx/RepoMotion';
+const DEFAULT_BRAND_NAME = 'RepoMotion';
 
 const CoverSceneInner: React.FC<CoverProps> = ({
 	keywords,
-	slogan = '不吹AI，真落地，真开源',
-	episodeLabel = 'EP02',
+	slogan = '深读代码，敢下判断',
+	sloganItems = DEFAULT_SLOGAN_ITEMS,
+	episodeLabel = 'EP01',
+	brandName = DEFAULT_BRAND_NAME,
+	brandLogo,
+	repoUrl = DEFAULT_REPO_URL,
 	unityBackground,
 	avatar,
 }) => {
@@ -419,7 +428,7 @@ const CoverSceneInner: React.FC<CoverProps> = ({
 						gap: 30,
 					}}
 				>
-					{SLOGAN_ITEMS.map((item, i) => (
+					{sloganItems.map((item, i) => (
 						<TechPanel
 							key={`slogan-${i}`}
 							accent={colors.accent[i % 2]}
@@ -505,7 +514,7 @@ const CoverSceneInner: React.FC<CoverProps> = ({
 						].join(', '),
 					}}
 				>
-					{GIT_URL}
+					{repoUrl}
 				</span>
 				<span
 					style={{

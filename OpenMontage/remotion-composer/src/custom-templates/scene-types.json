@@ -111,7 +111,7 @@
       "template": "@CoverScene",
       "description": "多平台封面：视频轮播背景 + 蓝色全息罩 + 数字人 + 左侧大号关键词排版，支持 16:9 / 9:16 / 1:1。",
       "required": ["keywords"],
-      "optional": ["slogan", "episodeLabel", "unityBackground", "avatar"]
+      "optional": ["slogan", "sloganItems", "episodeLabel", "brandName", "brandLogo", "repoUrl", "unityBackground", "avatar"]
     },
     {
       "type": "chat_scene",

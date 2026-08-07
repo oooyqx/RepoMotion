@@ -1,0 +1,2372 @@
+{
+  "theme": "flat-motion-graphics",
+  "cuts": [
+    {
+      "id": "shot-1.1",
+      "type": "repo_card_scene",
+      "source": "",
+      "in_seconds": 0.0,
+      "out_seconds": 25.0,
+      "repoName": "chopratejas/headroom",
+      "description": "在线 LLM 上下文压缩——对话越长越省 token，但不一定更便宜",
+      "stars": "65K",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "createdAt": "2026.01",
+      "growth": "8 个月 65K Star",
+      "tags": [
+        "AI 基建",
+        "上下文压缩"
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-2.1",
+      "type": "concept_scene",
+      "source": "",
+      "in_seconds": 25.0,
+      "out_seconds": 43.0,
+      "eyebrow": "headroom 是什么",
+      "title": "AI Agent 上下文压缩层",
+      "items": [
+        {
+          "label": "定位",
+          "title": "工具输出到达 LLM 之前先压缩",
+          "desc": "减少 token 消耗，保持回答质量",
+          "icon": "🗜️"
+        },
+        {
+          "label": "痛点",
+          "title": "Agent 上下文爆炸",
+          "desc": "一次文件搜索 4 万 token，3.5 万重复",
+          "icon": "💥"
+        },
+        {
+          "label": "时机",
+          "title": "Agent 生态爆发",
+          "desc": "2026.01 创建 → 8 月 65K Star",
+          "icon": "📈"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-2.2",
+      "type": "star_growth_scene",
+      "source": "",
+      "in_seconds": 43.0,
+      "out_seconds": 57.0,
+      "title": "Star 增速",
+      "repoName": "chopratejas/headroom",
+      "dataPoints": [
+        {
+          "date": "2026.01",
+          "stars": 0
+        },
+        {
+          "date": "2026.03",
+          "stars": 12000
+        },
+        {
+          "date": "2026.05",
+          "stars": 35000
+        },
+        {
+          "date": "2026.07",
+          "stars": 58000
+        },
+        {
+          "date": "2026.08",
+          "stars": 65000
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2026.03",
+          "label": "HackerNews 首页"
+        },
+        {
+          "date": "2026.07",
+          "label": "v0.2 发布"
+        }
+      ],
+      "currentStars": "65K",
+      "growthRate": "+12K/月",
+      "background": "video"
+    },
+    {
+      "id": "shot-2.3",
+      "type": "flow_scene",
+      "source": "",
+      "in_seconds": 57.0,
+      "out_seconds": 80.0,
+      "eyebrow": "部署模式",
+      "title": "四种方式接入",
+      "steps": [
+        {
+          "label": "Library",
+          "desc": "compress(messages) 两行代码内嵌",
+          "icon": "📦"
+        },
+        {
+          "label": "Proxy",
+          "desc": "headroom proxy --port 8787，零代码改动",
+          "icon": "🔄"
+        },
+        {
+          "label": "Agent Wrap",
+          "desc": "headroom wrap claude|codex|cursor",
+          "icon": "🤖"
+        },
+        {
+          "label": "MCP Server",
+          "desc": "headroom_compress / retrieve / stats",
+          "icon": "🔌"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-3.1",
+      "type": "file_tree_scene",
+      "source": "",
+      "in_seconds": 80.0,
+      "out_seconds": 96.0,
+      "title": "headroom 项目结构",
+      "root": "headroom/",
+      "nodes": [
+        {
+          "name": "compress/",
+          "type": "folder",
+          "depth": 0,
+          "highlight": true,
+          "annotation": "核心压缩逻辑"
+        },
+        {
+          "name": "compress.py",
+          "type": "file",
+          "depth": 1,
+          "highlight": true,
+          "annotation": "一行入口函数"
+        },
+        {
+          "name": "pipeline.py",
+          "type": "file",
+          "depth": 1,
+          "annotation": "管线编排"
+        },
+        {
+          "name": "transforms/",
+          "type": "folder",
+          "depth": 0,
+          "annotation": "压缩算子"
+        },
+        {
+          "name": "content_router.py",
+          "type": "file",
+          "depth": 1,
+          "highlight": true,
+          "annotation": "内容路由"
+        },
+        {
+          "name": "cache_aligner.py",
+          "type": "file",
+          "depth": 1,
+          "annotation": "缓存对齐"
+        },
+        {
+          "name": "kompress/",
+          "type": "folder",
+          "depth": 0,
+          "annotation": "LLM 压缩"
+        },
+        {
+          "name": "kompress.py",
+          "type": "file",
+          "depth": 1
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-3.2",
+      "type": "architecture_scene",
+      "source": "",
+      "in_seconds": 96.0,
+      "out_seconds": 112.0,
+      "eyebrow": "压缩管线",
+      "title": "两阶段 Transform Pipeline",
+      "nodes": [
+        {
+          "id": "input",
+          "label": "输入消息",
+          "level": 0
+        },
+        {
+          "id": "cache",
+          "label": "CacheAligner",
+          "level": 1,
+          "desc": "检测动态内容（UUID/时间戳/JWT）"
+        },
+        {
+          "id": "router",
+          "label": "ContentRouter",
+          "level": 2,
+          "desc": "Magika ML 检测 → 路由"
+        },
+        {
+          "id": "output",
+          "label": "压缩后消息",
+          "level": 3
+        }
+      ],
+      "edges": [
+        {
+          "from": "input",
+          "to": "cache"
+        },
+        {
+          "from": "cache",
+          "to": "router"
+        },
+        {
+          "from": "router",
+          "to": "output"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-3.3",
+      "type": "code_snippet_scene",
+      "source": "",
+      "in_seconds": 112.0,
+      "out_seconds": 130.0,
+      "filename": "headroom/compress/compress.py",
+      "language": "python",
+      "code": "def compress(\n    messages: list[dict[str, Any]],\n    model: str = \"claude-sonnet-4-5\",\n    model_limit: int = 200000,\n    optimize: bool = True,\n) -> CompressResult:\n    if not messages or not optimize:\n        return CompressResult(messages=messages)\n\n    pipeline = _get_pipeline()\n    result = pipeline.apply(\n        messages=messages,\n        model=model,\n        model_limit=model_limit,\n    )\n    return CompressResult(\n        messages=compressed_messages,\n        tokens_saved=tokens_saved,\n        compression_ratio=ratio,\n    )",
+      "highlightLines": "3-5,11",
+      "background": "video"
+    },
+    {
+      "id": "shot-3.4",
+      "type": "table_scene",
+      "source": "",
+      "in_seconds": 130.0,
+      "out_seconds": 158.0,
+      "eyebrow": "ContentRouter 路由",
+      "title": "六种压缩器各管一摊",
+      "headers": [
+        "压缩器",
+        "适用内容",
+        "核心技术",
+        "典型压缩率"
+      ],
+      "rows": [
+        [
+          "SmartCrusher",
+          "JSON 数组",
+          "统计分析+Kneedle，Rust",
+          "70-95%"
+        ],
+        [
+          "CodeCompressor",
+          "源代码",
+          "tree-sitter AST 解析",
+          "40-80%"
+        ],
+        [
+          "Kompress",
+          "自然语言",
+          "ModernBERT token 二分类",
+          "50-80%"
+        ],
+        [
+          "LogCompressor",
+          "构建/测试日志",
+          "模式匹配，保留 ERROR/WARN",
+          "80-95%"
+        ],
+        [
+          "SearchCompressor",
+          "搜索结果",
+          "BM25 相关性排序",
+          "60-90%"
+        ],
+        [
+          "ImageCompressor",
+          "图片",
+          "ML 路由+OCR",
+          "40-90%"
+        ]
+      ],
+      "highlightCell": "0-3",
+      "background": "video"
+    },
+    {
+      "id": "shot-3.5",
+      "type": "callout_scene",
+      "source": "",
+      "in_seconds": 158.0,
+      "out_seconds": 168.0,
+      "callout_type": "tip",
+      "text": "内容类型不同，压缩策略完全不同",
+      "title": "核心设计决策",
+      "background": "video"
+    },
+    {
+      "id": "shot-3.6",
+      "type": "concept_scene",
+      "source": "",
+      "in_seconds": 168.0,
+      "out_seconds": 196.0,
+      "eyebrow": "CCR + 辅助机制",
+      "title": "可逆压缩 + 缓存稳定 + 生命周期管理",
+      "items": [
+        {
+          "label": "CCR",
+          "title": "压缩不丢信息",
+          "desc": "原文存本地，headroom_retrieve 按需取回",
+          "icon": "🔄"
+        },
+        {
+          "label": "Cross-Turn Dedup",
+          "title": "前缀单调性不变量",
+          "desc": "追加轮次不改更早轮次，cache 前缀稳定",
+          "icon": "🔒"
+        },
+        {
+          "label": "Read Lifecycle",
+          "title": "75% 过期或冗余",
+          "desc": "67% stale + 12% superseded → 紧凑标记",
+          "icon": "📋"
+        },
+        {
+          "label": "Thinking Compactor",
+          "title": "Claude 4.6+ 计费",
+          "desc": "前轮 thinking 转压缩 text 块",
+          "icon": "🧠"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-3.7",
+      "type": "callout_scene",
+      "source": "",
+      "in_seconds": 196.0,
+      "out_seconds": 204.0,
+      "callout_type": "info",
+      "text": "SmartCrusher 全部走 Rust（PyO3），Python 实现已退役",
+      "background": "video"
+    },
+    {
+      "id": "shot-4.1",
+      "type": "stat_scene",
+      "source": "",
+      "in_seconds": 204.0,
+      "out_seconds": 210.0,
+      "stat": "3层实测数据",
+      "label": "官方 benchmark / 生产遥测 / 独立测评",
+      "background": "video"
+    },
+    {
+      "id": "shot-4.2",
+      "type": "table_scene",
+      "source": "",
+      "in_seconds": 210.0,
+      "out_seconds": 228.0,
+      "eyebrow": "第一层：官方 Benchmark",
+      "title": "最佳场景数据",
+      "headers": [
+        "内容类型",
+        "原始 token",
+        "压缩后",
+        "压缩率"
+      ],
+      "rows": [
+        [
+          "JSON 数组（100项）",
+          "3,163",
+          "297",
+          "90.6%"
+        ],
+        [
+          "构建日志（200行）",
+          "2,412",
+          "148",
+          "93.9%"
+        ],
+        [
+          "grep 结果（150命中）",
+          "2,624",
+          "2,624",
+          "0.0%"
+        ],
+        [
+          "Python 源码（~480行）",
+          "2,958",
+          "2,958",
+          "0.0%"
+        ]
+      ],
+      "highlightCell": "2-3",
+      "background": "video"
+    },
+    {
+      "id": "shot-4.3",
+      "type": "benchmark_scene",
+      "source": "",
+      "in_seconds": 228.0,
+      "out_seconds": 246.0,
+      "title": "中位压缩率",
+      "sources": [
+        {
+          "label": "官方 Benchmark",
+          "value": "66-90%",
+          "badge": "官方",
+          "tone": "positive"
+        },
+        {
+          "label": "生产遥测（5万+会话）",
+          "value": "4.8%",
+          "badge": "实测",
+          "tone": "negative"
+        },
+        {
+          "label": "重度工具使用会话",
+          "value": "40-80%",
+          "badge": "分位",
+          "tone": "neutral"
+        }
+      ],
+      "highlightSource": 1,
+      "background": "video"
+    },
+    {
+      "id": "shot-4.4",
+      "type": "benchmark_scene",
+      "source": "",
+      "in_seconds": 246.0,
+      "out_seconds": 268.0,
+      "title": "tokbench 独立测评",
+      "sources": [
+        {
+          "label": "tokens 移除验证",
+          "value": "342K",
+          "badge": "验证",
+          "tone": "positive"
+        },
+        {
+          "label": "对账误差",
+          "value": "0.0004%",
+          "badge": "精度",
+          "tone": "positive"
+        },
+        {
+          "label": "总运行成本",
+          "value": "+43%",
+          "badge": "悖论",
+          "tone": "negative"
+        },
+        {
+          "label": "压缩后轮次",
+          "value": "237 vs 180",
+          "badge": "更多轮",
+          "tone": "negative"
+        }
+      ],
+      "highlightSource": 2,
+      "background": "video"
+    },
+    {
+      "id": "shot-4.5",
+      "type": "table_scene",
+      "source": "",
+      "in_seconds": 268.0,
+      "out_seconds": 286.0,
+      "eyebrow": "Miya-Gadget 独立实测",
+      "title": "各数据类型压缩率",
+      "headers": [
+        "数据类型",
+        "压缩前",
+        "压缩后",
+        "压缩率"
+      ],
+      "rows": [
+        [
+          "代码",
+          "877",
+          "177",
+          "79.8%"
+        ],
+        [
+          "JSON",
+          "33,485",
+          "13,676",
+          "59.2%"
+        ],
+        [
+          "日志",
+          "25,423",
+          "17,548",
+          "31.0%"
+        ],
+        [
+          "RAG 文档",
+          "11,818",
+          "11,818",
+          "0.0%"
+        ]
+      ],
+      "highlightCell": "3-3",
+      "background": "video"
+    },
+    {
+      "id": "shot-5.1",
+      "type": "benchmark_scene",
+      "source": "",
+      "in_seconds": 286.0,
+      "out_seconds": 304.0,
+      "title": "中位 vs 最佳场景",
+      "sources": [
+        {
+          "label": "中位 4.8%（5万+会话）",
+          "value": "短对话几乎没东西可压",
+          "badge": "中位",
+          "tone": "negative"
+        },
+        {
+          "label": "最佳 90%（官方 benchmark）",
+          "value": "JSON 数组、构建日志",
+          "badge": "最佳",
+          "tone": "positive"
+        }
+      ],
+      "highlightSource": 0,
+      "background": "video"
+    },
+    {
+      "id": "shot-5.2",
+      "type": "callout_scene",
+      "source": "",
+      "in_seconds": 304.0,
+      "out_seconds": 320.0,
+      "callout_type": "warning",
+      "text": "per-request 压缩真实，但总运行成本 +43%\n压缩后模型走了 237 轮 vs 原生 180 轮",
+      "title": "tokbench 总成本悖论",
+      "items": [
+        "上下文变了，模型行为也变了",
+        "N=1 样本，假设值得认真对待"
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-5.3",
+      "type": "callout_scene",
+      "source": "",
+      "in_seconds": 320.0,
+      "out_seconds": 334.0,
+      "callout_type": "warning",
+      "text": "流式模式下 headroom_retrieve 100% 失败",
+      "title": "CCR 流式失效",
+      "items": [
+        "流式路径不自动处理工具调用",
+        "需 MCP 客户端才能用完整 CCR",
+        "自然语言默认不压缩（RAG 0%）"
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-5.4",
+      "type": "table_scene",
+      "source": "",
+      "in_seconds": 334.0,
+      "out_seconds": 354.0,
+      "eyebrow": "场景建议",
+      "title": "什么场景该用 / 不该用",
+      "headers": [
+        "场景",
+        "推荐度",
+        "理由"
+      ],
+      "rows": [
+        [
+          "Claude Code / Cursor 重度用户",
+          "✅ 推荐",
+          "工具输出多、会话长，40-80% 压缩"
+        ],
+        [
+          "SRE 故障排查（日志分析）",
+          "✅ 推荐",
+          "日志压缩 80-95%，保留 ERROR/WARN"
+        ],
+        [
+          "JSON-heavy API 调用",
+          "✅ 推荐",
+          "JSON 压缩 70-95%，最高场景"
+        ],
+        [
+          "短对话 / 问答场景",
+          "❌ 不推荐",
+          "中位 4.8%，额外延迟不值得"
+        ],
+        [
+          "追求最低延迟",
+          "❌ 不推荐",
+          "每轮 +0.9s 延迟"
+        ],
+        [
+          "流式 + 非 MCP 客户端",
+          "❌ 不推荐",
+          "CCR 可逆压缩不生效"
+        ]
+      ],
+      "highlightCell": "3-1",
+      "background": "video"
+    },
+    {
+      "id": "shot-6.1",
+      "type": "concept_scene",
+      "source": "",
+      "in_seconds": 354.0,
+      "out_seconds": 376.0,
+      "eyebrow": "值得抄的设计",
+      "title": "三个工程决策",
+      "items": [
+        {
+          "label": "路由",
+          "title": "ContentRouter 内容感知",
+          "desc": "Magika 5ms 检测 → 6 种压缩器，不一刀切",
+          "icon": "🧭"
+        },
+        {
+          "label": "缓存",
+          "title": "前缀单调性不变量",
+          "desc": "追加轮次不改更早轮次，cache 前缀稳定",
+          "icon": "🔒"
+        },
+        {
+          "label": "计量",
+          "title": "Output Savings 诚实三层",
+          "desc": "估算/测量/直接浪费，不把估算当测量",
+          "icon": "📏"
+        }
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-6.2",
+      "type": "table_scene",
+      "source": "",
+      "in_seconds": 376.0,
+      "out_seconds": 396.0,
+      "eyebrow": "竞品对比（tokbench）",
+      "title": "headroom vs rtk vs lean-ctx",
+      "headers": [
+        "维度",
+        "headroom",
+        "rtk",
+        "lean-ctx"
+      ],
+      "rows": [
+        [
+          "压缩验证",
+          "✅ 对账 0.0004% 误差",
+          "自报，无法对账",
+          "自报 0 saved"
+        ],
+        [
+          "真实节省",
+          "-9.5% per-request",
+          "-2.5% of touched",
+          "无可验证节省"
+        ],
+        [
+          "总运行成本",
+          "+43% / -10.9%",
+          "+27%",
+          "+38% / +59%"
+        ],
+        [
+          "可逆压缩",
+          "✅ CCR（流式受限）",
+          "❌",
+          "❌"
+        ],
+        [
+          "内容感知",
+          "✅ 6 种压缩器",
+          "❌ 命令重写",
+          "❌ 工具拦截"
+        ]
+      ],
+      "background": "video"
+    },
+    {
+      "id": "shot-6.3",
+      "type": "quote_scene",
+      "source": "",
+      "in_seconds": 396.0,
+      "out_seconds": 404.0,
+      "text": "压缩了什么 ≠ 运行更便宜",
+      "background": "video"
+    },
+    {
+      "id": "shot-6.4",
+      "type": "score_radar_scene",
+      "source": "",
+      "in_seconds": 404.0,
+      "out_seconds": 409.0,
+      "title": "headroom 选题打分",
+      "axes": [
+        {
+          "label": "流行度",
+          "score": 9,
+          "max": 10
+        },
+        {
+          "label": "可讲性",
+          "score": 8,
+          "max": 10
+        },
+        {
+          "label": "差异化",
+          "score": 8,
+          "max": 10
+        }
+      ],
+      "totalScore": 8.4,
+      "background": "video"
+    },
+    {
+      "id": "shot-7.1",
+      "type": "bullet_scene",
+      "source": "",
+      "in_seconds": 409.0,
+      "out_seconds": 421.0,
+      "eyebrow": "判断层结论",
+      "items": [
+        "在线压缩真实有效，工程实现成熟",
+        "重度工具使用 / 长会话 / JSON-log 密集 → 有价值",
+        "短对话 / 追求延迟 / 流式非 MCP → 不值得",
+        "CCR 可逆承诺在流式模式下有条件限制"
+      ],
+      "ordered": false,
+      "background": "video"
+    },
+    {
+      "id": "shot-7.2",
+      "type": "outro_scene",
+      "source": "",
+      "in_seconds": 421.0,
+      "out_seconds": 429.0,
+      "headline": "深读代码，敢下判断",
+      "cta": "关注 · 下期见",
+      "background": "video"
+    }
+  ],
+  "overlays": [],
+  "captions": [
+    {
+      "startMs": 0,
+      "endMs": 6250,
+      "words": [
+        {
+          "word": "一个 65K Star 的 AI 上下文压缩工具",
+          "startMs": 0,
+          "endMs": 6250
+        }
+      ]
+    },
+    {
+      "startMs": 6250,
+      "endMs": 12500,
+      "words": [
+        {
+          "word": "独立测评验证了压缩真实有效——但总运行成本反而高了 43%",
+          "startMs": 6250,
+          "endMs": 12500
+        }
+      ]
+    },
+    {
+      "startMs": 12500,
+      "endMs": 18750,
+      "words": [
+        {
+          "word": "这期深读 headroom 的架构和实测数据",
+          "startMs": 12500,
+          "endMs": 18750
+        }
+      ]
+    },
+    {
+      "startMs": 18750,
+      "endMs": 25000,
+      "words": [
+        {
+          "word": "看它到底什么场景值得用",
+          "startMs": 18750,
+          "endMs": 25000
+        }
+      ]
+    },
+    {
+      "startMs": 25000,
+      "endMs": 28000,
+      "words": [
+        {
+          "word": "headroom 是一个 AI Agent 上下文压缩层",
+          "startMs": 25000,
+          "endMs": 28000
+        }
+      ]
+    },
+    {
+      "startMs": 28000,
+      "endMs": 34000,
+      "words": [
+        {
+          "word": "它干的事说起来很简单：在工具输出、",
+          "startMs": 28000,
+          "endMs": 31000
+        },
+        {
+          "word": "日志",
+          "startMs": 31000,
+          "endMs": 34000
+        }
+      ]
+    },
+    {
+      "startMs": 34000,
+      "endMs": 40000,
+      "words": [
+        {
+          "word": "文件内容到达大模型之前，",
+          "startMs": 34000,
+          "endMs": 37000
+        },
+        {
+          "word": "先压缩一遍",
+          "startMs": 37000,
+          "endMs": 40000
+        }
+      ]
+    },
+    {
+      "startMs": 40000,
+      "endMs": 43000,
+      "words": [
+        {
+          "word": "减少 token 消耗",
+          "startMs": 40000,
+          "endMs": 43000
+        }
+      ]
+    },
+    {
+      "startMs": 43000,
+      "endMs": 47667,
+      "words": [
+        {
+          "word": "Agent 跑长任务时，",
+          "startMs": 43000,
+          "endMs": 45333
+        },
+        {
+          "word": "一次文件搜索返回 4 万 token",
+          "startMs": 45333,
+          "endMs": 47667
+        }
+      ]
+    },
+    {
+      "startMs": 47667,
+      "endMs": 50000,
+      "words": [
+        {
+          "word": "其中 3.5 万是重复的——这是 Agent 用户的日常",
+          "startMs": 47667,
+          "endMs": 50000
+        }
+      ]
+    },
+    {
+      "startMs": 50000,
+      "endMs": 54667,
+      "words": [
+        {
+          "word": "headroom 今年 1 月创建，",
+          "startMs": 50000,
+          "endMs": 52333
+        },
+        {
+          "word": "8 月已经 65K Star",
+          "startMs": 52333,
+          "endMs": 54667
+        }
+      ]
+    },
+    {
+      "startMs": 54667,
+      "endMs": 57000,
+      "words": [
+        {
+          "word": "增速跟 Agent 生态完全同步",
+          "startMs": 54667,
+          "endMs": 57000
+        }
+      ]
+    },
+    {
+      "startMs": 57000,
+      "endMs": 60833,
+      "words": [
+        {
+          "word": "它提供四种部署模式：当库用",
+          "startMs": 57000,
+          "endMs": 60833
+        }
+      ]
+    },
+    {
+      "startMs": 60833,
+      "endMs": 64667,
+      "words": [
+        {
+          "word": "当代理用",
+          "startMs": 60833,
+          "endMs": 64667
+        }
+      ]
+    },
+    {
+      "startMs": 64667,
+      "endMs": 68500,
+      "words": [
+        {
+          "word": "包装现有 Agent",
+          "startMs": 64667,
+          "endMs": 68500
+        }
+      ]
+    },
+    {
+      "startMs": 68500,
+      "endMs": 72333,
+      "words": [
+        {
+          "word": "或者当 MCP Server",
+          "startMs": 68500,
+          "endMs": 72333
+        }
+      ]
+    },
+    {
+      "startMs": 72333,
+      "endMs": 76167,
+      "words": [
+        {
+          "word": "不管你用什么语言什么框架",
+          "startMs": 72333,
+          "endMs": 76167
+        }
+      ]
+    },
+    {
+      "startMs": 76167,
+      "endMs": 80000,
+      "words": [
+        {
+          "word": "总有一种方式接进去",
+          "startMs": 76167,
+          "endMs": 80000
+        }
+      ]
+    },
+    {
+      "startMs": 80000,
+      "endMs": 82286,
+      "words": [
+        {
+          "word": "headroom 的压缩管线分两个阶段",
+          "startMs": 80000,
+          "endMs": 82286
+        }
+      ]
+    },
+    {
+      "startMs": 82286,
+      "endMs": 84571,
+      "words": [
+        {
+          "word": "第一阶段是 CacheAligner",
+          "startMs": 82286,
+          "endMs": 84571
+        }
+      ]
+    },
+    {
+      "startMs": 84571,
+      "endMs": 86857,
+      "words": [
+        {
+          "word": "检测 system prompt 里的动态内容——UUID",
+          "startMs": 84571,
+          "endMs": 86857
+        }
+      ]
+    },
+    {
+      "startMs": 86857,
+      "endMs": 91429,
+      "words": [
+        {
+          "word": "时间戳、",
+          "startMs": 86857,
+          "endMs": 89143
+        },
+        {
+          "word": "JWT 这些会破坏 prompt cache 前缀稳定性的东西",
+          "startMs": 89143,
+          "endMs": 91429
+        }
+      ]
+    },
+    {
+      "startMs": 91429,
+      "endMs": 96000,
+      "words": [
+        {
+          "word": "它只检测不修改，",
+          "startMs": 91429,
+          "endMs": 93714
+        },
+        {
+          "word": "提醒你前缀不稳定",
+          "startMs": 93714,
+          "endMs": 96000
+        }
+      ]
+    },
+    {
+      "startMs": 96000,
+      "endMs": 104000,
+      "words": [
+        {
+          "word": "第二阶段是 ContentRouter",
+          "startMs": 96000,
+          "endMs": 104000
+        }
+      ]
+    },
+    {
+      "startMs": 104000,
+      "endMs": 112000,
+      "words": [
+        {
+          "word": "这是整个架构的心脏",
+          "startMs": 104000,
+          "endMs": 112000
+        }
+      ]
+    },
+    {
+      "startMs": 112000,
+      "endMs": 116500,
+      "words": [
+        {
+          "word": "它用 Google 的 Magika 深度学习模型做内容检测",
+          "startMs": 112000,
+          "endMs": 116500
+        }
+      ]
+    },
+    {
+      "startMs": 116500,
+      "endMs": 121000,
+      "words": [
+        {
+          "word": "5 毫秒延迟",
+          "startMs": 116500,
+          "endMs": 121000
+        }
+      ]
+    },
+    {
+      "startMs": 121000,
+      "endMs": 125500,
+      "words": [
+        {
+          "word": "99% 以上准确率",
+          "startMs": 121000,
+          "endMs": 125500
+        }
+      ]
+    },
+    {
+      "startMs": 125500,
+      "endMs": 130000,
+      "words": [
+        {
+          "word": "然后路由到六种压缩器",
+          "startMs": 125500,
+          "endMs": 130000
+        }
+      ]
+    },
+    {
+      "startMs": 130000,
+      "endMs": 131647,
+      "words": [
+        {
+          "word": "JSON 走 SmartCrusher",
+          "startMs": 130000,
+          "endMs": 131647
+        }
+      ]
+    },
+    {
+      "startMs": 131647,
+      "endMs": 134941,
+      "words": [
+        {
+          "word": "用统计分析加 Kneedle 算法，",
+          "startMs": 131647,
+          "endMs": 133294
+        },
+        {
+          "word": "压缩率 70 到 95%",
+          "startMs": 133294,
+          "endMs": 134941
+        }
+      ]
+    },
+    {
+      "startMs": 134941,
+      "endMs": 136588,
+      "words": [
+        {
+          "word": "全部 Rust 实现",
+          "startMs": 134941,
+          "endMs": 136588
+        }
+      ]
+    },
+    {
+      "startMs": 136588,
+      "endMs": 138235,
+      "words": [
+        {
+          "word": "源代码走 CodeCompressor",
+          "startMs": 136588,
+          "endMs": 138235
+        }
+      ]
+    },
+    {
+      "startMs": 138235,
+      "endMs": 139882,
+      "words": [
+        {
+          "word": "用 tree-sitter 解析 AST",
+          "startMs": 138235,
+          "endMs": 139882
+        }
+      ]
+    },
+    {
+      "startMs": 139882,
+      "endMs": 143176,
+      "words": [
+        {
+          "word": "保留 imports 和函数签名，",
+          "startMs": 139882,
+          "endMs": 141529
+        },
+        {
+          "word": "压缩函数体",
+          "startMs": 141529,
+          "endMs": 143176
+        }
+      ]
+    },
+    {
+      "startMs": 143176,
+      "endMs": 144824,
+      "words": [
+        {
+          "word": "自然语言走 Kompress",
+          "startMs": 143176,
+          "endMs": 144824
+        }
+      ]
+    },
+    {
+      "startMs": 144824,
+      "endMs": 146471,
+      "words": [
+        {
+          "word": "一个 ModernBERT 模型做 token 二分类",
+          "startMs": 144824,
+          "endMs": 146471
+        }
+      ]
+    },
+    {
+      "startMs": 146471,
+      "endMs": 148118,
+      "words": [
+        {
+          "word": "决定哪些保留哪些丢弃",
+          "startMs": 146471,
+          "endMs": 148118
+        }
+      ]
+    },
+    {
+      "startMs": 148118,
+      "endMs": 151412,
+      "words": [
+        {
+          "word": "日志走 LogCompressor，",
+          "startMs": 148118,
+          "endMs": 149765
+        },
+        {
+          "word": "保留 ERROR 和 WARN",
+          "startMs": 149765,
+          "endMs": 151412
+        }
+      ]
+    },
+    {
+      "startMs": 151412,
+      "endMs": 153059,
+      "words": [
+        {
+          "word": "搜索结果走 SearchCompressor",
+          "startMs": 151412,
+          "endMs": 153059
+        }
+      ]
+    },
+    {
+      "startMs": 153059,
+      "endMs": 154706,
+      "words": [
+        {
+          "word": "BM25 相关性排序",
+          "startMs": 153059,
+          "endMs": 154706
+        }
+      ]
+    },
+    {
+      "startMs": 154706,
+      "endMs": 158000,
+      "words": [
+        {
+          "word": "图片走 ImageCompressor，",
+          "startMs": 154706,
+          "endMs": 156353
+        },
+        {
+          "word": "ML 路由加 OCR",
+          "startMs": 156353,
+          "endMs": 158000
+        }
+      ]
+    },
+    {
+      "startMs": 158000,
+      "endMs": 163000,
+      "words": [
+        {
+          "word": "关键是不一刀切——内容类型不同",
+          "startMs": 158000,
+          "endMs": 163000
+        }
+      ]
+    },
+    {
+      "startMs": 163000,
+      "endMs": 168000,
+      "words": [
+        {
+          "word": "压缩策略完全不同",
+          "startMs": 163000,
+          "endMs": 168000
+        }
+      ]
+    },
+    {
+      "startMs": 168000,
+      "endMs": 170545,
+      "words": [
+        {
+          "word": "还有 CCR 机制——Compress-Cache-Retrieve",
+          "startMs": 168000,
+          "endMs": 170545
+        }
+      ]
+    },
+    {
+      "startMs": 170545,
+      "endMs": 175636,
+      "words": [
+        {
+          "word": "原文不删，",
+          "startMs": 170545,
+          "endMs": 173091
+        },
+        {
+          "word": "存在本地",
+          "startMs": 173091,
+          "endMs": 175636
+        }
+      ]
+    },
+    {
+      "startMs": 175636,
+      "endMs": 178182,
+      "words": [
+        {
+          "word": "大模型可以通过 headroom_retrieve 工具按需取回",
+          "startMs": 175636,
+          "endMs": 178182
+        }
+      ]
+    },
+    {
+      "startMs": 178182,
+      "endMs": 180727,
+      "words": [
+        {
+          "word": "压缩不丢信息",
+          "startMs": 178182,
+          "endMs": 180727
+        }
+      ]
+    },
+    {
+      "startMs": 180727,
+      "endMs": 183273,
+      "words": [
+        {
+          "word": "另外两个设计值得注意：Cross-Turn Dedup 保证追加轮次不修改更早轮次",
+          "startMs": 180727,
+          "endMs": 183273
+        }
+      ]
+    },
+    {
+      "startMs": 183273,
+      "endMs": 185818,
+      "words": [
+        {
+          "word": "prompt cache 前缀字节稳定",
+          "startMs": 183273,
+          "endMs": 185818
+        }
+      ]
+    },
+    {
+      "startMs": 185818,
+      "endMs": 188364,
+      "words": [
+        {
+          "word": "Read Lifecycle 管理发现 75% 的文件读取输出是过期或冗余的",
+          "startMs": 185818,
+          "endMs": 188364
+        }
+      ]
+    },
+    {
+      "startMs": 188364,
+      "endMs": 190909,
+      "words": [
+        {
+          "word": "直接替换成紧凑标记",
+          "startMs": 188364,
+          "endMs": 190909
+        }
+      ]
+    },
+    {
+      "startMs": 190909,
+      "endMs": 193455,
+      "words": [
+        {
+          "word": "Thinking Compactor 处理 Claude 4.6 以上模型的前轮 thinking 块重新计费问题",
+          "startMs": 190909,
+          "endMs": 193455
+        }
+      ]
+    },
+    {
+      "startMs": 193455,
+      "endMs": 196000,
+      "words": [
+        {
+          "word": "转换成压缩后的 text 块",
+          "startMs": 193455,
+          "endMs": 196000
+        }
+      ]
+    },
+    {
+      "startMs": 196000,
+      "endMs": 200000,
+      "words": [
+        {
+          "word": "SmartCrusher 全部走 Rust",
+          "startMs": 196000,
+          "endMs": 200000
+        }
+      ]
+    },
+    {
+      "startMs": 200000,
+      "endMs": 204000,
+      "words": [
+        {
+          "word": "Python 实现已退役",
+          "startMs": 200000,
+          "endMs": 204000
+        }
+      ]
+    },
+    {
+      "startMs": 204000,
+      "endMs": 210000,
+      "words": [
+        {
+          "word": "headroom 的数据有三层",
+          "startMs": 204000,
+          "endMs": 210000
+        }
+      ]
+    },
+    {
+      "startMs": 210000,
+      "endMs": 213000,
+      "words": [
+        {
+          "word": "第一层是官方 benchmark：JSON 压缩 90.6%",
+          "startMs": 210000,
+          "endMs": 213000
+        }
+      ]
+    },
+    {
+      "startMs": 213000,
+      "endMs": 216000,
+      "words": [
+        {
+          "word": "日志 93.9%",
+          "startMs": 213000,
+          "endMs": 216000
+        }
+      ]
+    },
+    {
+      "startMs": 216000,
+      "endMs": 219000,
+      "words": [
+        {
+          "word": "但 grep 结果和 Python 源码是 0%——不是 bug",
+          "startMs": 216000,
+          "endMs": 219000
+        }
+      ]
+    },
+    {
+      "startMs": 219000,
+      "endMs": 222000,
+      "words": [
+        {
+          "word": "是设计",
+          "startMs": 219000,
+          "endMs": 222000
+        }
+      ]
+    },
+    {
+      "startMs": 222000,
+      "endMs": 228000,
+      "words": [
+        {
+          "word": "grep 结果已经是紧凑格式，",
+          "startMs": 222000,
+          "endMs": 225000
+        },
+        {
+          "word": "Python 源码默认被保护",
+          "startMs": 225000,
+          "endMs": 228000
+        }
+      ]
+    },
+    {
+      "startMs": 228000,
+      "endMs": 233400,
+      "words": [
+        {
+          "word": "第二层是生产遥测，",
+          "startMs": 228000,
+          "endMs": 229800
+        },
+        {
+          "word": "5 万多个会话、",
+          "startMs": 229800,
+          "endMs": 231600
+        },
+        {
+          "word": "250 多个实例的真实数据",
+          "startMs": 231600,
+          "endMs": 233400
+        }
+      ]
+    },
+    {
+      "startMs": 233400,
+      "endMs": 235200,
+      "words": [
+        {
+          "word": "中位压缩率只有 4.8%",
+          "startMs": 233400,
+          "endMs": 235200
+        }
+      ]
+    },
+    {
+      "startMs": 235200,
+      "endMs": 238800,
+      "words": [
+        {
+          "word": "不是 66 到 90%，",
+          "startMs": 235200,
+          "endMs": 237000
+        },
+        {
+          "word": "是 4.8%",
+          "startMs": 237000,
+          "endMs": 238800
+        }
+      ]
+    },
+    {
+      "startMs": 238800,
+      "endMs": 242400,
+      "words": [
+        {
+          "word": "因为大量请求是短对话轮次，",
+          "startMs": 238800,
+          "endMs": 240600
+        },
+        {
+          "word": "几乎没东西可压",
+          "startMs": 240600,
+          "endMs": 242400
+        }
+      ]
+    },
+    {
+      "startMs": 242400,
+      "endMs": 246000,
+      "words": [
+        {
+          "word": "重度工具使用会话能到 40 到 80%，",
+          "startMs": 242400,
+          "endMs": 244200
+        },
+        {
+          "word": "但那不是中位体验",
+          "startMs": 244200,
+          "endMs": 246000
+        }
+      ]
+    },
+    {
+      "startMs": 246000,
+      "endMs": 248200,
+      "words": [
+        {
+          "word": "第三层是 tokbench 独立测评",
+          "startMs": 246000,
+          "endMs": 248200
+        }
+      ]
+    },
+    {
+      "startMs": 248200,
+      "endMs": 250400,
+      "words": [
+        {
+          "word": "tokbench 是 Entelligentsia 做的",
+          "startMs": 248200,
+          "endMs": 250400
+        }
+      ]
+    },
+    {
+      "startMs": 250400,
+      "endMs": 254800,
+      "words": [
+        {
+          "word": "预注册协议、",
+          "startMs": 250400,
+          "endMs": 252600
+        },
+        {
+          "word": "公开转录",
+          "startMs": 252600,
+          "endMs": 254800
+        }
+      ]
+    },
+    {
+      "startMs": 254800,
+      "endMs": 257000,
+      "words": [
+        {
+          "word": "可复现",
+          "startMs": 254800,
+          "endMs": 257000
+        }
+      ]
+    },
+    {
+      "startMs": 257000,
+      "endMs": 259200,
+      "words": [
+        {
+          "word": "结论很明确：headroom 是三个中间件里唯一有真实在线压缩验证的——342K tokens 被移除",
+          "startMs": 257000,
+          "endMs": 259200
+        }
+      ]
+    },
+    {
+      "startMs": 259200,
+      "endMs": 261400,
+      "words": [
+        {
+          "word": "跟提供商账单对账误差 0.0004%",
+          "startMs": 259200,
+          "endMs": 261400
+        }
+      ]
+    },
+    {
+      "startMs": 261400,
+      "endMs": 263600,
+      "words": [
+        {
+          "word": "rtk 和 lean-ctx 的自身计量都对不上账",
+          "startMs": 261400,
+          "endMs": 263600
+        }
+      ]
+    },
+    {
+      "startMs": 263600,
+      "endMs": 265800,
+      "words": [
+        {
+          "word": "但 tokbench 同时发现：headroom 的总运行成本反而高了 43%",
+          "startMs": 263600,
+          "endMs": 265800
+        }
+      ]
+    },
+    {
+      "startMs": 265800,
+      "endMs": 268000,
+      "words": [
+        {
+          "word": "原因是压缩后模型走了更多轮次——237 轮 vs 原生 180 轮",
+          "startMs": 265800,
+          "endMs": 268000
+        }
+      ]
+    },
+    {
+      "startMs": 268000,
+      "endMs": 272500,
+      "words": [
+        {
+          "word": "Miya-Gadget 的独立实测也验证了：代码 79.8%",
+          "startMs": 268000,
+          "endMs": 272500
+        }
+      ]
+    },
+    {
+      "startMs": 272500,
+      "endMs": 277000,
+      "words": [
+        {
+          "word": "JSON 59.2%",
+          "startMs": 272500,
+          "endMs": 277000
+        }
+      ]
+    },
+    {
+      "startMs": 277000,
+      "endMs": 281500,
+      "words": [
+        {
+          "word": "日志 31%",
+          "startMs": 277000,
+          "endMs": 281500
+        }
+      ]
+    },
+    {
+      "startMs": 281500,
+      "endMs": 286000,
+      "words": [
+        {
+          "word": "但 RAG 文档 0%——自然语言默认不压缩",
+          "startMs": 281500,
+          "endMs": 286000
+        }
+      ]
+    },
+    {
+      "startMs": 286000,
+      "endMs": 290500,
+      "words": [
+        {
+          "word": "4.8% 中位 vs 90% 最佳场景，",
+          "startMs": 286000,
+          "endMs": 288250
+        },
+        {
+          "word": "差距来自哪？",
+          "startMs": 288250,
+          "endMs": 290500
+        }
+      ]
+    },
+    {
+      "startMs": 290500,
+      "endMs": 292750,
+      "words": [
+        {
+          "word": "短对话轮次几乎没东西可压",
+          "startMs": 290500,
+          "endMs": 292750
+        }
+      ]
+    },
+    {
+      "startMs": 292750,
+      "endMs": 295000,
+      "words": [
+        {
+          "word": "官方 benchmark 测的是 JSON 数组",
+          "startMs": 292750,
+          "endMs": 295000
+        }
+      ]
+    },
+    {
+      "startMs": 295000,
+      "endMs": 297250,
+      "words": [
+        {
+          "word": "构建日志——全是高冗余内容",
+          "startMs": 295000,
+          "endMs": 297250
+        }
+      ]
+    },
+    {
+      "startMs": 297250,
+      "endMs": 299500,
+      "words": [
+        {
+          "word": "真实用户的请求很多是\"帮我改一下这个函数\"",
+          "startMs": 297250,
+          "endMs": 299500
+        }
+      ]
+    },
+    {
+      "startMs": 299500,
+      "endMs": 304000,
+      "words": [
+        {
+          "word": "上下文就几百 token，",
+          "startMs": 299500,
+          "endMs": 301750
+        },
+        {
+          "word": "压缩空间本来就小",
+          "startMs": 301750,
+          "endMs": 304000
+        }
+      ]
+    },
+    {
+      "startMs": 304000,
+      "endMs": 306667,
+      "words": [
+        {
+          "word": "tokbench 揭示的总成本悖论更值得注意",
+          "startMs": 304000,
+          "endMs": 306667
+        }
+      ]
+    },
+    {
+      "startMs": 306667,
+      "endMs": 309333,
+      "words": [
+        {
+          "word": "per-request 压缩是真实的",
+          "startMs": 306667,
+          "endMs": 309333
+        }
+      ]
+    },
+    {
+      "startMs": 309333,
+      "endMs": 312000,
+      "words": [
+        {
+          "word": "但压缩后模型可能需要更多轮次才能完成任务——上下文变了",
+          "startMs": 309333,
+          "endMs": 312000
+        }
+      ]
+    },
+    {
+      "startMs": 312000,
+      "endMs": 314667,
+      "words": [
+        {
+          "word": "模型行为也变了",
+          "startMs": 312000,
+          "endMs": 314667
+        }
+      ]
+    },
+    {
+      "startMs": 314667,
+      "endMs": 320000,
+      "words": [
+        {
+          "word": "这个发现目前只有 N=1 样本，",
+          "startMs": 314667,
+          "endMs": 317333
+        },
+        {
+          "word": "但假设值得认真对待",
+          "startMs": 317333,
+          "endMs": 320000
+        }
+      ]
+    },
+    {
+      "startMs": 320000,
+      "endMs": 322000,
+      "words": [
+        {
+          "word": "CCR 的可逆承诺在流式模式下不成立",
+          "startMs": 320000,
+          "endMs": 322000
+        }
+      ]
+    },
+    {
+      "startMs": 322000,
+      "endMs": 324000,
+      "words": [
+        {
+          "word": "流式路径不自动处理 headroom_retrieve 工具调用",
+          "startMs": 322000,
+          "endMs": 324000
+        }
+      ]
+    },
+    {
+      "startMs": 324000,
+      "endMs": 326000,
+      "words": [
+        {
+          "word": "非 MCP 客户端调用 100% 失败",
+          "startMs": 324000,
+          "endMs": 326000
+        }
+      ]
+    },
+    {
+      "startMs": 326000,
+      "endMs": 328000,
+      "words": [
+        {
+          "word": "你需要 MCP 客户端才能用完整 CCR",
+          "startMs": 326000,
+          "endMs": 328000
+        }
+      ]
+    },
+    {
+      "startMs": 328000,
+      "endMs": 332000,
+      "words": [
+        {
+          "word": "自然语言默认不压缩，",
+          "startMs": 328000,
+          "endMs": 330000
+        },
+        {
+          "word": "RAG 文档 0%",
+          "startMs": 330000,
+          "endMs": 332000
+        }
+      ]
+    },
+    {
+      "startMs": 332000,
+      "endMs": 334000,
+      "words": [
+        {
+          "word": "这是正确的设计选择——自然语言意义容易断裂——但意味着 RAG 场景需要手动开启 compress_user_messages",
+          "startMs": 332000,
+          "endMs": 334000
+        }
+      ]
+    },
+    {
+      "startMs": 334000,
+      "endMs": 336500,
+      "words": [
+        {
+          "word": "什么场景该用？",
+          "startMs": 334000,
+          "endMs": 336500
+        }
+      ]
+    },
+    {
+      "startMs": 336500,
+      "endMs": 341500,
+      "words": [
+        {
+          "word": "Claude Code 重度用户、",
+          "startMs": 336500,
+          "endMs": 339000
+        },
+        {
+          "word": "SRE 日志分析",
+          "startMs": 339000,
+          "endMs": 341500
+        }
+      ]
+    },
+    {
+      "startMs": 341500,
+      "endMs": 344000,
+      "words": [
+        {
+          "word": "JSON 密集的 API 调用",
+          "startMs": 341500,
+          "endMs": 344000
+        }
+      ]
+    },
+    {
+      "startMs": 344000,
+      "endMs": 346500,
+      "words": [
+        {
+          "word": "什么场景不该用？",
+          "startMs": 344000,
+          "endMs": 346500
+        }
+      ]
+    },
+    {
+      "startMs": 346500,
+      "endMs": 351500,
+      "words": [
+        {
+          "word": "短对话、",
+          "startMs": 346500,
+          "endMs": 349000
+        },
+        {
+          "word": "追求最低延迟",
+          "startMs": 349000,
+          "endMs": 351500
+        }
+      ]
+    },
+    {
+      "startMs": 351500,
+      "endMs": 354000,
+      "words": [
+        {
+          "word": "流式加非 MCP 客户端",
+          "startMs": 351500,
+          "endMs": 354000
+        }
+      ]
+    },
+    {
+      "startMs": 354000,
+      "endMs": 355692,
+      "words": [
+        {
+          "word": "headroom 有几个设计值得单独拿出来说",
+          "startMs": 354000,
+          "endMs": 355692
+        }
+      ]
+    },
+    {
+      "startMs": 355692,
+      "endMs": 357385,
+      "words": [
+        {
+          "word": "第一是 ContentRouter 的内容感知路由——不是一刀切压缩",
+          "startMs": 355692,
+          "endMs": 357385
+        }
+      ]
+    },
+    {
+      "startMs": 357385,
+      "endMs": 359077,
+      "words": [
+        {
+          "word": "而是检测内容类型后选最优压缩器",
+          "startMs": 357385,
+          "endMs": 359077
+        }
+      ]
+    },
+    {
+      "startMs": 359077,
+      "endMs": 360769,
+      "words": [
+        {
+          "word": "用 Magika 做 5 毫秒内容检测是巧妙的技术选型",
+          "startMs": 359077,
+          "endMs": 360769
+        }
+      ]
+    },
+    {
+      "startMs": 360769,
+      "endMs": 362462,
+      "words": [
+        {
+          "word": "第二是前缀单调性不变量——Cross-Turn Dedup 保证追加轮次不修改更早轮次",
+          "startMs": 360769,
+          "endMs": 362462
+        }
+      ]
+    },
+    {
+      "startMs": 362462,
+      "endMs": 364154,
+      "words": [
+        {
+          "word": "prompt cache 前缀字节稳定",
+          "startMs": 362462,
+          "endMs": 364154
+        }
+      ]
+    },
+    {
+      "startMs": 364154,
+      "endMs": 365846,
+      "words": [
+        {
+          "word": "cache miss 的代价远大于多几个 token",
+          "startMs": 364154,
+          "endMs": 365846
+        }
+      ]
+    },
+    {
+      "startMs": 365846,
+      "endMs": 367538,
+      "words": [
+        {
+          "word": "这是对 LLM API 成本结构的深刻理解",
+          "startMs": 365846,
+          "endMs": 367538
+        }
+      ]
+    },
+    {
+      "startMs": 367538,
+      "endMs": 369231,
+      "words": [
+        {
+          "word": "第三是 Output Savings 的诚实计量——明确区分估算",
+          "startMs": 367538,
+          "endMs": 369231
+        }
+      ]
+    },
+    {
+      "startMs": 369231,
+      "endMs": 372615,
+      "words": [
+        {
+          "word": "测量和直接浪费，",
+          "startMs": 369231,
+          "endMs": 370923
+        },
+        {
+          "word": "不把估算当测量报",
+          "startMs": 370923,
+          "endMs": 372615
+        }
+      ]
+    },
+    {
+      "startMs": 372615,
+      "endMs": 374308,
+      "words": [
+        {
+          "word": "大部分 AI 工具把最佳场景当典型体验宣传",
+          "startMs": 372615,
+          "endMs": 374308
+        }
+      ]
+    },
+    {
+      "startMs": 374308,
+      "endMs": 376000,
+      "words": [
+        {
+          "word": "headroom 没有",
+          "startMs": 374308,
+          "endMs": 376000
+        }
+      ]
+    },
+    {
+      "startMs": 376000,
+      "endMs": 379333,
+      "words": [
+        {
+          "word": "竞品对比方面",
+          "startMs": 376000,
+          "endMs": 379333
+        }
+      ]
+    },
+    {
+      "startMs": 379333,
+      "endMs": 382667,
+      "words": [
+        {
+          "word": "tokbench 测了三个中间件：headroom",
+          "startMs": 379333,
+          "endMs": 382667
+        }
+      ]
+    },
+    {
+      "startMs": 382667,
+      "endMs": 386000,
+      "words": [
+        {
+          "word": "rtk",
+          "startMs": 382667,
+          "endMs": 386000
+        }
+      ]
+    },
+    {
+      "startMs": 386000,
+      "endMs": 389333,
+      "words": [
+        {
+          "word": "lean-ctx",
+          "startMs": 386000,
+          "endMs": 389333
+        }
+      ]
+    },
+    {
+      "startMs": 389333,
+      "endMs": 392667,
+      "words": [
+        {
+          "word": "headroom 是唯一有真实在线压缩验证的",
+          "startMs": 389333,
+          "endMs": 392667
+        }
+      ]
+    },
+    {
+      "startMs": 392667,
+      "endMs": 396000,
+      "words": [
+        {
+          "word": "但三个中间件的总运行成本都更高——压缩了什么和运行更便宜是两个不同的问题",
+          "startMs": 392667,
+          "endMs": 396000
+        }
+      ]
+    },
+    {
+      "startMs": 396000,
+      "endMs": 404000,
+      "words": [
+        {
+          "word": "压缩了什么和运行更便宜是两个不同的问题",
+          "startMs": 396000,
+          "endMs": 404000
+        }
+      ]
+    },
+    {
+      "startMs": 409000,
+      "endMs": 412000,
+      "words": [
+        {
+          "word": "headroom 的在线压缩是真实的、",
+          "startMs": 409000,
+          "endMs": 410500
+        },
+        {
+          "word": "可验证的",
+          "startMs": 410500,
+          "endMs": 412000
+        }
+      ]
+    },
+    {
+      "startMs": 412000,
+      "endMs": 413500,
+      "words": [
+        {
+          "word": "工程实现成熟的",
+          "startMs": 412000,
+          "endMs": 413500
+        }
+      ]
+    },
+    {
+      "startMs": 413500,
+      "endMs": 418000,
+      "words": [
+        {
+          "word": "重度工具使用、",
+          "startMs": 413500,
+          "endMs": 415000
+        },
+        {
+          "word": "长会话、",
+          "startMs": 415000,
+          "endMs": 416500
+        },
+        {
+          "word": "JSON 和日志密集场景有明确价值",
+          "startMs": 416500,
+          "endMs": 418000
+        }
+      ]
+    },
+    {
+      "startMs": 418000,
+      "endMs": 419500,
+      "words": [
+        {
+          "word": "但压缩了什么和运行更便宜是两个不同的问题——短对话和追求延迟的场景不值得",
+          "startMs": 418000,
+          "endMs": 419500
+        }
+      ]
+    },
+    {
+      "startMs": 419500,
+      "endMs": 421000,
+      "words": [
+        {
+          "word": "CCR 的可逆承诺在流式模式下有条件限制",
+          "startMs": 419500,
+          "endMs": 421000
+        }
+      ]
+    },
+    {
+      "startMs": 421000,
+      "endMs": 426333,
+      "words": [
+        {
+          "word": "深读代码，",
+          "startMs": 421000,
+          "endMs": 423667
+        },
+        {
+          "word": "敢下判断",
+          "startMs": 423667,
+          "endMs": 426333
+        }
+      ]
+    },
+    {
+      "startMs": 426333,
+      "endMs": 429000,
+      "words": [
+        {
+          "word": "下期见",
+          "startMs": 426333,
+          "endMs": 429000
+        }
+      ]
+    }
+  ],
+  "avatar": {
+    "enabled": true,
+    "layer": "background",
+    "clip": "avatars/Sitting.fbx",
+    "clipSpeed": 0.6,
+    "bgModelX": 2.1,
+    "bgModelY": -1.35,
+    "bgCameraZ": 5.9,
+    "bgModelYawDeg": 50,
+    "bgScale": 1.43,
+    "bgOffsetYpx": 50
+  },
+  "unityBackground": {
+    "enabled": true,
+    "image": "UnityBG.mp4",
+    "screenQuad": {
+      "tl": [
+        13,
+        142
+      ],
+      "tr": [
+        1194,
+        275
+      ],
+      "br": [
+        1194,
+        791
+      ],
+      "bl": [
+        13,
+        919
+      ]
+    },
+    "screenOpacity": 0.4,
+    "screenTint": "#0b2a52"
+  }
+}
